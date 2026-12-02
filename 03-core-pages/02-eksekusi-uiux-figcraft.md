@@ -3,11 +3,12 @@
 - **File FigCraft:** `03-core-pages/assets/itb-cyber-clinic-core-pages.figcraft`
 - **Tool:** FigCraft (`D:\ArtCraft\FigCraft\figcraft.exe` & `figcraft-cli.exe`)
 - **Design System Acuan:** Selaras 100% dengan `02-landing-page` (`#1F2458`, `#244092`, `#0E76BC`, `#23A8E0`, `#0FB5A4`, `Poppins` + `Inter`, logo `01-logo/assets/chosen/` & `logo-footer-white.png`)
-- **Status:** `Completed (v2 — Multi-Role Profile + Forum Diskusi) — Ready for Review`
+- **Status:** `Completed (v3 — 5-Role Uniform Profile, 12 Sub-Pages, & Forum Diskusi) — Ready for Review`
 
 ## Struktur Page & Prototype Showcase Frame (Desktop 1440px, Tablet 768px, Mobile 390px)
 - [x] **Page 1 — `01 Auth (Login, Aktivasi, Reset)`** (`Auth_Prototype_Frame`)
-- [x] **Page 2 — `02 Profil Pengguna` (v2 — Multi-Role & Manajemen Akun Admin)** (`Profil_Prototype_Frame` → `preview-02-profil.png`)
+- [x] **Page 2 — `02 Profil Pengguna` (v3 — 5 Role Seragam: Profil Dasar, Keamanan, Notifikasi)** (`Profil_Prototype_Frame` → `preview-02-profil.png`)
+- [x] **Page 2b — `02b Sub-Pages Profil (5 Role)` (12 Sub-Page Khusus Role × 3 Breakpoint)** (`ProfilSubPages_Prototype_Frame` → `preview-02b-profil-subpages.png`)
 - [x] **Page 3 — `03 Notifikasi (Dropdown & Page)`** (`Notifikasi_Prototype_Frame`)
 - [x] **Page 4 — `04 Artikel & Berita (Public)`** (`Artikel_Prototype_Frame`)
 - [x] **Page 5 — `05 Forum Diskusi` (Daftar Thread, Detail + Quote Reply, Modal Buat Thread, & Component Kit)** (`Forum_Prototype_Frame` → `preview-05-forum.png`)
