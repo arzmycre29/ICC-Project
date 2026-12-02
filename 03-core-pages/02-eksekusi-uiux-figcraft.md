@@ -12,6 +12,7 @@
 - [x] **Page 3 — `03 Notifikasi (Dropdown & Page)`** (`Notifikasi_Prototype_Frame`)
 - [x] **Page 4 — `04 Artikel & Berita (Public)`** (`Artikel_Prototype_Frame`)
 - [x] **Page 5 — `05 Forum Diskusi` (Daftar Thread, Detail + Quote Reply, Modal Buat Thread, & Component Kit)** (`Forum_Prototype_Frame` → `preview-05-forum.png`)
+- [x] **Page 6 — `06 Modals, Overlays & Feedback Kit` (Modal Buat Kelas, Modal Tambah Materi/Kuis, Modal Edit Akun/Role, Dialog Konfirmasi Destruktif, Lightbox Lampiran Forum, Toast & Empty States)** (`ModalsKit_Prototype_Frame` → `preview-06-modals-kit.png`)
 
 ## Komponen Baru yang Ditambahkan
 - [x] Navbar State **Logged-In** (Bell badge unread + Avatar + Role Badge + **User Menu Dropdown dengan Logout Desktop**) & Navbar **Guest** (`Masuk` only sesuai kebijakan akun Admin)

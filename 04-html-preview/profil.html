@@ -180,6 +180,58 @@
     </div>
   </div>
 
+  <!-- Modal Buat Kelas Baru (Admin) -->
+  <div class="modal-backdrop" id="modal-create-class" role="dialog" aria-modal="true" aria-labelledby="modal-cls-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--blue" style="margin-bottom:6px;">SUPER ADMIN — KELOLA KELAS</span>
+          <h2 id="modal-cls-title" style="font-size:1.15rem;">Buat Kelas Program Baru</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-create-class" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-create-class" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Nama Kelas</label><input type="text" class="form-input" placeholder="Contoh: Audit Keamanan Toko Online" required></div>
+          <div class="form-group"><label class="form-label">Batch / Gelombang</label><select class="form-input"><option>Batch 2 — 2026</option><option>Batch 1 — 2026</option></select></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Mentor Pengampu</label><select class="form-input"><option>Dr. Rina Wijaya, S.T., M.T.</option></select></div>
+          <div class="form-group"><label class="form-label">Cyber Guardian Pendamping</label><input type="text" class="form-input" value="Raka Adi Pratama, Dinda Putri"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Deskripsi Singkat Kelas</label><textarea class="form-input" rows="3" placeholder="Ringkasan tujuan pelatihan dan materi UMKM..."></textarea></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--outline" data-close-modal="modal-create-class">Batal</button>
+          <button type="submit" class="btn btn--ocean">Buat Kelas Baru</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Materi / Kuis (Mentor & Guardian) -->
+  <div class="modal-backdrop" id="modal-add-material" role="dialog" aria-modal="true" aria-labelledby="modal-mat-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--blue" style="margin-bottom:6px;">MENTOR &amp; CYBER GUARDIAN</span>
+          <h2 id="modal-mat-title" style="font-size:1.15rem;">Tambah Materi Pembelajaran / Kuis</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-add-material" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-add-material" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Tipe Konten</label><select class="form-input"><option>Dokumen PDF (Cloud Storage)</option><option>Video Embed (YouTube / Vimeo)</option><option>Kuis Skor Otomatis</option></select></div>
+          <div class="form-group"><label class="form-label">Kelas Tujuan</label><select class="form-input"><option>Fundamental Keamanan Digital — Batch 1</option><option>Anti-Phishing &amp; Transaksi QRIS</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Judul Materi / Kuis</label><input type="text" class="form-input" placeholder="Contoh: Checklist Mengamankan WhatsApp Business" required></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--outline" data-close-modal="modal-add-material">Batal</button>
+          <button type="submit" class="btn btn--ocean">Simpan &amp; Alokasikan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="icc-footer"></div>
 
   <script src="js/data.js"></script>

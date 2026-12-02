@@ -383,7 +383,25 @@
 
     function setTab(tabId) {
       activeTab = tabId;
-      renderAll();
+      document.querySelectorAll('[data-close-modal]').forEach(b => {
+      b.addEventListener('click', () => {
+        const m = document.getElementById(b.dataset.closeModal);
+        if (m) m.classList.remove('is-open');
+      });
+    });
+    ['form-create-class', 'form-add-material'].forEach(fid => {
+      const f = document.getElementById(fid);
+      if (f) {
+        f.addEventListener('submit', (e) => {
+          e.preventDefault();
+          f.closest('.modal-backdrop').classList.remove('is-open');
+          f.reset();
+          window.ICC_STATE.showToast(fid === 'form-create-class' ? 'Kelas baru berhasil dibuat!' : 'Materi / Kuis berhasil dialokasikan ke kelas!');
+        });
+      }
+    });
+
+    renderAll();
     }
 
     function renderSubPage(role) {
@@ -493,7 +511,7 @@
         subpageEl.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
             <div><h2 style="font-size:1.12rem;">Kelola Kelas &amp; Penugasan Program</h2><p class="text-secondary" style="font-size:0.83rem;">Buat kelas, tugaskan Mentor &amp; Cyber Guardian, serta kelola enrollment UMKM.</p></div>
-            <button type="button" class="btn btn--ocean btn--sm" data-sub-toast="Preview: Form Buat Kelas Baru">+ Buat Kelas Baru</button>
+            <button type="button" class="btn btn--ocean btn--sm" data-open-modal="modal-create-class">+ Buat Kelas Baru</button>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <div class="card" style="padding:14px 16px;background:var(--color-bg);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -545,7 +563,7 @@
         subpageEl.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
             <div><h2 style="font-size:1.12rem;">${activeTab === 'mentor-kelas' ? 'Kelas &amp; Materi Ampuan' : 'Kelas Dampingan Cyber Guardian'}</h2><p class="text-secondary" style="font-size:0.83rem;">Kelola PDF, video pembelajaran, kuis otomatis, dan pendampingan peserta UMKM.</p></div>
-            <button type="button" class="btn btn--ocean btn--sm" data-sub-toast="Preview: Form Tambah Materi PDF/Video & Kuis">+ Tambah Materi / Kuis</button>
+            <button type="button" class="btn btn--ocean btn--sm" data-open-modal="modal-add-material">+ Tambah Materi / Kuis</button>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <div class="card" style="padding:14px 16px;background:var(--color-bg);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -609,6 +627,12 @@
 
       subpageEl.querySelectorAll('[data-sub-toast]').forEach(b => {
         b.addEventListener('click', () => window.ICC_STATE.showToast(b.dataset.subToast));
+      });
+      subpageEl.querySelectorAll('[data-open-modal]').forEach(b => {
+        b.addEventListener('click', () => {
+          const m = document.getElementById(b.dataset.openModal);
+          if (m) m.classList.add('is-open');
+        });
       });
     }
 
@@ -747,10 +771,46 @@
         closeAddAccountModal();
         formAddAcc.reset();
         activeTab = 'admin-akun';
-        renderAll();
+        document.querySelectorAll('[data-close-modal]').forEach(b => {
+      b.addEventListener('click', () => {
+        const m = document.getElementById(b.dataset.closeModal);
+        if (m) m.classList.remove('is-open');
+      });
+    });
+    ['form-create-class', 'form-add-material'].forEach(fid => {
+      const f = document.getElementById(fid);
+      if (f) {
+        f.addEventListener('submit', (e) => {
+          e.preventDefault();
+          f.closest('.modal-backdrop').classList.remove('is-open');
+          f.reset();
+          window.ICC_STATE.showToast(fid === 'form-create-class' ? 'Kelas baru berhasil dibuat!' : 'Materi / Kuis berhasil dialokasikan ke kelas!');
+        });
+      }
+    });
+
+    renderAll();
         window.ICC_STATE.showToast(`Akun ${nm} berhasil dibuat & tautan aktivasi dikirim via SMTP`);
       });
     }
+
+    document.querySelectorAll('[data-close-modal]').forEach(b => {
+      b.addEventListener('click', () => {
+        const m = document.getElementById(b.dataset.closeModal);
+        if (m) m.classList.remove('is-open');
+      });
+    });
+    ['form-create-class', 'form-add-material'].forEach(fid => {
+      const f = document.getElementById(fid);
+      if (f) {
+        f.addEventListener('submit', (e) => {
+          e.preventDefault();
+          f.closest('.modal-backdrop').classList.remove('is-open');
+          f.reset();
+          window.ICC_STATE.showToast(fid === 'form-create-class' ? 'Kelas baru berhasil dibuat!' : 'Materi / Kuis berhasil dialokasikan ke kelas!');
+        });
+      }
+    });
 
     renderAll();
     window.addEventListener('icc:statechange', renderAll);
@@ -970,10 +1030,10 @@
           </div>
           <p style="font-size:0.92rem;line-height:1.65;color:var(--color-text-dark);white-space:pre-line;">${thread.body}</p>
           ${thread.hasAttachment ? `
-            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--color-bg);border:1px solid var(--color-border);">
+            <button type="button" id="btn-open-lightbox" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--color-bg);border:1px solid var(--color-border);text-align:left;cursor:pointer;width:100%;">
               <span class="pill-badge pill-badge--blue" style="padding:10px 12px;">IMG</span>
               <div><div style="font-weight:600;font-size:0.84rem;color:var(--color-navy);">${thread.attachmentName}</div><div class="text-muted" style="font-size:0.76rem;">Lampiran Gambar • Klik untuk memperbesar</div></div>
-            </div>` : ''}
+            </button>` : ''}
           <div style="height:1px;background:var(--color-border);"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:10px;">
@@ -1046,6 +1106,14 @@
 
       const voteOp = document.getElementById('btn-vote-op');
       if (voteOp) voteOp.addEventListener('click', () => { thread.votes++; render(); });
+      const openLb = document.getElementById('btn-open-lightbox');
+      const lbModal = document.getElementById('modal-forum-lightbox');
+      if (openLb && lbModal) openLb.addEventListener('click', () => lbModal.classList.add('is-open'));
+      const closeLb = document.getElementById('close-forum-lightbox');
+      if (closeLb && lbModal) closeLb.onclick = () => lbModal.classList.remove('is-open');
+      if (lbModal) lbModal.onclick = (e) => { if (e.target === lbModal) lbModal.classList.remove('is-open'); };
+      const lbRep = document.getElementById('btn-lb-report');
+      if (lbRep && lbModal) lbRep.onclick = () => { lbModal.classList.remove('is-open'); window.ICC_STATE.showToast('Laporan gambar dikirim ke antrean Moderasi Admin'); };
       const copyBtn = document.getElementById('btn-copy-thread');
       if (copyBtn) copyBtn.addEventListener('click', () => window.ICC_STATE.showToast('Tautan thread berhasil disalin'));
       const lockBtn = document.getElementById('btn-mod-lock');

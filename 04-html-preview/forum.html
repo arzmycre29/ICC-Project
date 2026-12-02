@@ -63,7 +63,15 @@
 
       <!-- 2-Column Content -->
       <div class="forum-two-col">
-        <div id="forum-thread-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+        <div>
+          <div id="forum-thread-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+          <nav aria-label="Navigasi Halaman Forum" style="display:flex;justify-content:center;gap:8px;margin-top:22px;">
+            <button type="button" class="chip-btn is-active" style="border-radius:8px;">1</button>
+            <button type="button" class="chip-btn" style="border-radius:8px;" onclick="window.ICC_STATE.showToast('Halaman 2 Forum (Preview)')">2</button>
+            <button type="button" class="chip-btn" style="border-radius:8px;" onclick="window.ICC_STATE.showToast('Halaman 3 Forum (Preview)')">3</button>
+            <button type="button" class="chip-btn" style="border-radius:8px;" onclick="window.ICC_STATE.showToast('Halaman Berikutnya (Preview)')">Berikutnya →</button>
+          </nav>
+        </div>
 
         <aside style="display:flex;flex-direction:column;gap:18px;">
           <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px;">

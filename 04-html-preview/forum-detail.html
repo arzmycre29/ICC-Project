@@ -26,6 +26,28 @@
     </div>
   </main>
 
+  <!-- Modal Lightbox Lampiran Foto -->
+  <div class="modal-backdrop" id="modal-forum-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="modal-box" style="background:#0F172A;border-color:#334155;color:#fff;max-width:740px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h2 id="lb-title" style="font-size:1rem;color:#fff;">screenshot-chat-resi-apk.png</h2>
+          <div style="font-size:0.78rem;color:#94A3B8;">Lampiran Thread #1 • 240 KB • Data Sensitif Disensor</div>
+        </div>
+        <button type="button" class="icon-btn" id="close-forum-lightbox" style="background:#1E293B;border-color:#475569;color:#fff;" aria-label="Tutup">✕</button>
+      </div>
+      <div style="padding:44px 28px;border-radius:12px;background:#1E293B;border:1px solid #334155;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <span class="pill-badge" style="background:var(--color-ocean);color:#fff;">PREVIEW LAMPIRAN SCREENSHOT CHAT WHATSAPP (SENSOR AKTIF)</span>
+        <strong style="font-size:0.95rem;color:#fff;">Contoh Tangkapan Layar Pesan Pengirim File 'Resi_Paket.apk'</strong>
+        <span style="font-size:0.82rem;color:#94A3B8;">Area nomor telepon &amp; nama pelanggan disensor sebelum diunggah ke forum.</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:#1E293B;">
+        <span style="font-size:0.78rem;color:#CBD5E1;">Menemukan nomor HP, OTP, atau data sensitif yang belum disensor?</span>
+        <button type="button" class="btn btn--danger-soft btn--sm" id="btn-lb-report">Laporkan ke Admin</button>
+      </div>
+    </div>
+  </div>
+
   <div id="icc-footer"></div>
 
   <script src="js/data.js"></script>
