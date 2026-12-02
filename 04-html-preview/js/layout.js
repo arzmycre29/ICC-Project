@@ -9,7 +9,7 @@
     { id: 'home', label: 'HOME', href: 'index.html' },
     { id: 'materi', label: 'MATERI', href: 'index.html#materi' },
     { id: 'kelas', label: 'KELAS', href: 'index.html#kelas' },
-    { id: 'forum', label: 'FORUM', href: 'index.html#forum' },
+    { id: 'forum', label: 'FORUM', href: 'forum.html' },
     { id: 'artikel', label: 'ARTIKEL', href: 'artikel.html' }
   ];
 
@@ -18,9 +18,11 @@
     { id: 'login', label: 'Login', href: 'login.html' },
     { id: 'aktivasi', label: 'Aktivasi', href: 'aktivasi.html' },
     { id: 'lupa-password', label: 'Reset PW', href: 'lupa-password.html' },
+    { id: 'forum', label: 'Forum', href: 'forum.html' },
+    { id: 'forum-detail', label: 'Detail Forum', href: 'forum-detail.html' },
     { id: 'artikel', label: 'Artikel', href: 'artikel.html' },
     { id: 'artikel-detail', label: 'Detail Artikel', href: 'artikel-detail.html' },
-    { id: 'profil', label: 'Profil', href: 'profil.html' },
+    { id: 'profil', label: 'Profil (5 Role)', href: 'profil.html' },
     { id: 'notifikasi', label: 'Notifikasi', href: 'notifikasi.html' }
   ];
 
@@ -52,13 +54,31 @@
             ${buildPopoverInner()}
           </div>
         </div>
-        <a href="profil.html" class="user-chip" title="Buka Profil Pengguna">
-          <span class="user-chip__avatar">${role.user.initials}</span>
-          <span class="user-chip__meta">
-            <span class="user-chip__name">${role.user.name}</span>
-            <span class="user-chip__role">${role.shortLabel}</span>
-          </span>
-        </a>
+        <div class="user-menu-wrapper">
+          <button type="button" class="user-chip" id="icc-user-btn" aria-haspopup="menu" aria-expanded="false" title="Menu Akun &amp; Profil">
+            <span class="user-chip__avatar">${role.user.initials}</span>
+            <span class="user-chip__meta">
+              <span class="user-chip__name">${role.user.name}</span>
+              <span class="user-chip__role">${role.shortLabel}</span>
+            </span>
+            <span class="user-chip__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="user-dropdown" id="icc-user-dropdown" role="menu">
+            <div class="user-dropdown__head">
+              <span class="user-chip__avatar">${role.user.initials}</span>
+              <div>
+                <div class="user-dropdown__name">${role.user.name}</div>
+                <div class="user-dropdown__email">${role.user.email}</div>
+              </div>
+            </div>
+            <div class="user-dropdown__divider"></div>
+            <a href="profil.html" class="user-dropdown__item" role="menuitem">Profil &amp; Pengaturan Akun</a>
+            <a href="profil.html?tab=${encodeURIComponent(role.primarySubTab || 'dasar')}" class="user-dropdown__item" role="menuitem">${role.primarySubLabel || 'Aktivitas Saya'}</a>
+            <a href="notifikasi.html" class="user-dropdown__item" role="menuitem">Pusat Notifikasi ${unread > 0 ? `(${unread} Baru)` : ''}</a>
+            <div class="user-dropdown__divider"></div>
+            <button type="button" class="user-dropdown__item user-dropdown__item--danger" id="icc-desktop-logout" role="menuitem">↪ Keluar dari Akun (Logout)</button>
+          </div>
+        </div>
       `
       : `
         <a href="login.html" class="btn btn--navy btn--sm">Masuk</a>
@@ -148,9 +168,29 @@
   function bindNavbarEvents() {
     const bellBtn = document.getElementById('icc-bell-btn');
     const popover = document.getElementById('icc-notif-popover');
+    const userBtn = document.getElementById('icc-user-btn');
+    const userDropdown = document.getElementById('icc-user-dropdown');
+    const desktopLogout = document.getElementById('icc-desktop-logout');
     const burgerBtn = document.getElementById('icc-burger-btn');
     const drawer = document.getElementById('icc-mobile-drawer');
     const mobileLogout = document.getElementById('icc-mobile-logout');
+
+    if (userBtn && userDropdown) {
+      userBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (popover) popover.classList.remove('is-open');
+        const isOpen = userDropdown.classList.toggle('is-open');
+        userBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      userDropdown.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    if (desktopLogout) {
+      desktopLogout.addEventListener('click', () => {
+        window.ICC_STATE.setRoleId('guest');
+        window.ICC_STATE.showToast('Berhasil keluar — beralih ke mode Guest (Umum)');
+      });
+    }
 
     if (bellBtn && popover) {
       bellBtn.addEventListener('click', (e) => {
@@ -205,9 +245,15 @@
   document.addEventListener('click', () => {
     const popover = document.getElementById('icc-notif-popover');
     const bellBtn = document.getElementById('icc-bell-btn');
+    const userDropdown = document.getElementById('icc-user-dropdown');
+    const userBtn = document.getElementById('icc-user-btn');
     if (popover && popover.classList.contains('is-open')) {
       popover.classList.remove('is-open');
       if (bellBtn) bellBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (userDropdown && userDropdown.classList.contains('is-open')) {
+      userDropdown.classList.remove('is-open');
+      if (userBtn) userBtn.setAttribute('aria-expanded', 'false');
     }
   });
 
@@ -230,7 +276,7 @@
               <ul class="footer__links">
                 <li><a href="index.html#materi">Pusat Materi (PDF &amp; Video)</a></li>
                 <li><a href="index.html#kelas">Kelas &amp; Assessment</a></li>
-                <li><a href="index.html#forum">Forum Diskusi Mentor</a></li>
+                <li><a href="forum.html">Forum Diskusi Mentor</a></li>
                 <li><a href="artikel.html">Artikel &amp; Berita</a></li>
               </ul>
             </div>

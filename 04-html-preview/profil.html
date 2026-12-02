@@ -23,7 +23,7 @@
           <div class="profile-avatar-lg" id="prof-avatar">BS</div>
           <div>
             <div class="profile-summary__name-row">
-              <h1 id="prof-summary-name" style="font-size:1.3rem;">Budi Santoso</h1>
+              <h1 id="prof-summary-name" style="font-size:1.25rem;">Budi Santoso</h1>
               <span class="role-badge role-badge--umkm" id="prof-role-badge">UMKM / Registered User</span>
             </div>
             <div class="profile-summary__meta">
@@ -34,21 +34,23 @@
           </div>
         </div>
 
-        <span class="pill-badge pill-badge--teal profile-status-pill">● Akun Aktif (Terverifikasi Admin)</span>
+        <div class="profile-summary__actions">
+          <span class="pill-badge pill-badge--teal profile-status-pill">● Akun Aktif (Terverifikasi Admin)</span>
+          <button type="button" class="btn btn--outline btn--sm" id="prof-quick-cta">Lanjutkan Kelas</button>
+        </div>
       </section>
 
-      <!-- Tabs & Content -->
+      <!-- Tablet & Mobile Modular Tabs -->
+      <section class="card profile-resp-tabs" id="prof-resp-tabs" aria-label="Navigasi Profil Responsif"></section>
+
+      <!-- Desktop Sidebar + Dynamic Panels -->
       <div class="profile-layout">
-        <nav class="profile-tabs" aria-label="Menu Pengaturan Profil">
-          <button type="button" class="profile-tab-btn is-active" data-prof-tab="dasar">Profil Dasar</button>
-          <button type="button" class="profile-tab-btn" data-prof-tab="keamanan">Keamanan Akun</button>
-          <button type="button" class="profile-tab-btn" data-prof-tab="notifikasi">Preferensi Notifikasi</button>
-        </nav>
+        <nav class="card profile-tabs profile-sidebar-card" id="prof-desktop-sidebar" aria-label="Menu Pengaturan Profil"></nav>
 
         <div style="display:flex;flex-direction:column;gap:20px;">
-          <!-- Tab 1: Profil Dasar -->
+          <!-- Default Tab 1: Profil Dasar -->
           <section class="card profile-panel" data-prof-panel="dasar">
-            <h2 style="font-size:1.15rem;margin-bottom:18px;">Informasi Profil Dasar</h2>
+            <h2 id="prof-basic-heading" style="font-size:1.12rem;margin-bottom:18px;">Informasi Profil Dasar</h2>
             <form id="form-profil-dasar" style="display:flex;flex-direction:column;gap:16px;">
               <div class="form-grid-2">
                 <div class="form-group">
@@ -66,7 +68,7 @@
 
               <div class="form-grid-2">
                 <div class="form-group">
-                  <label class="form-label" for="input-usaha">Nama Usaha UMKM / Unit</label>
+                  <label class="form-label" id="label-usaha" for="input-usaha">Nama Usaha UMKM</label>
                   <input type="text" id="input-usaha" class="form-input" value="Toko Batik Nusantara">
                 </div>
                 <div class="form-group">
@@ -76,7 +78,7 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="input-kategori">Kategori / Bidang Usaha</label>
+                <label class="form-label" id="label-kategori" for="input-kategori">Kategori / Bidang Usaha</label>
                 <input type="text" id="input-kategori" class="form-input" value="Fashion &amp; Kerajinan — Toko Online &amp; Offline">
               </div>
 
@@ -86,9 +88,9 @@
             </form>
           </section>
 
-          <!-- Tab 2: Keamanan Akun -->
+          <!-- Default Tab 2: Keamanan Akun -->
           <section class="card profile-panel is-hidden" data-prof-panel="keamanan">
-            <h2 style="font-size:1.15rem;margin-bottom:18px;">Keamanan Akun &amp; Password</h2>
+            <h2 style="font-size:1.12rem;margin-bottom:18px;">Keamanan Akun &amp; Password</h2>
             <form id="form-profil-password" style="display:flex;flex-direction:column;gap:16px;">
               <div class="form-group">
                 <label class="form-label" for="prof-pw-current">Password Saat Ini</label>
@@ -115,48 +117,68 @@
             </form>
           </section>
 
-          <!-- Tab 3: Preferensi Notifikasi -->
+          <!-- Default Tab 3: Preferensi Notifikasi (Dynamic per Role) -->
           <section class="card profile-panel is-hidden" data-prof-panel="notifikasi">
-            <h2 style="font-size:1.15rem;margin-bottom:18px;">Preferensi Notifikasi (In-App &amp; Email SMTP)</h2>
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div class="pref-row">
-                <div>
-                  <div style="font-weight:700;font-size:0.9rem;color:var(--color-navy);">Notifikasi Balasan Forum Diskusi</div>
-                  <div class="text-secondary" style="font-size:0.82rem;">Dapatkan pemberitahuan saat Mentor atau Cyber Guardian membalas pertanyaan Anda.</div>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" checked data-pref-toggle>
-                  <span class="switch__slider"></span>
-                </label>
-              </div>
-
-              <div class="pref-row">
-                <div>
-                  <div style="font-weight:700;font-size:0.9rem;color:var(--color-navy);">Pembaruan Materi &amp; Kuis Kelas</div>
-                  <div class="text-secondary" style="font-size:0.82rem;">Info otomatis saat materi atau kuis baru ditambahkan ke kelas yang Anda ikuti.</div>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" checked data-pref-toggle>
-                  <span class="switch__slider"></span>
-                </label>
-              </div>
-
-              <div class="pref-row">
-                <div>
-                  <div style="font-weight:700;font-size:0.9rem;color:var(--color-navy);">Email Pengumuman &amp; Artikel Baru (SMTP)</div>
-                  <div class="text-secondary" style="font-size:0.82rem;">Ringkasan berita dan tips keamanan siber terbaru dari STEI ITB.</div>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" data-pref-toggle>
-                  <span class="switch__slider"></span>
-                </label>
-              </div>
-            </div>
+            <h2 style="font-size:1.12rem;margin-bottom:18px;">Preferensi Notifikasi (In-App &amp; Email SMTP)</h2>
+            <div id="prof-notif-list" style="display:flex;flex-direction:column;gap:12px;"></div>
           </section>
+
+          <!-- Dynamic Role Sub-Page Panel (All 12 Sub-Pages) -->
+          <section class="card profile-panel is-hidden" id="prof-subpage-panel" data-prof-panel="subpage"></section>
         </div>
       </div>
     </div>
   </main>
+
+  <!-- Modal Tambah Akun Baru (Admin) -->
+  <div class="modal-backdrop" id="modal-add-account" role="dialog" aria-modal="true" aria-labelledby="modal-add-acc-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--blue" style="margin-bottom:6px;">PROVISIONING AKUN ADMIN</span>
+          <h2 id="modal-add-acc-title" style="font-size:1.15rem;">Tambah Akun Pengguna Baru</h2>
+          <p class="text-secondary" style="font-size:0.82rem;margin-top:2px;">Tautan aktivasi password awal akan dikirim otomatis ke email pengguna via SMTP.</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-add-account" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-add-account" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="add-acc-name">Nama Lengkap</label>
+            <input type="text" id="add-acc-name" class="form-input" placeholder="Contoh: Dewi Lestari" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-acc-email">Email Akun</label>
+            <input type="email" id="add-acc-email" class="form-input" placeholder="dewi.umkm@contoh.id" required>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="add-acc-role">Role Pengguna (RBAC)</label>
+            <select id="add-acc-role" class="form-input">
+              <option value="umkm">UMKM / Registered User</option>
+              <option value="mentor">Mentor</option>
+              <option value="guardian">Cyber Guardian</option>
+              <option value="creator">Content Creator</option>
+              <option value="admin">Super Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-acc-unit">Nama Usaha / Unit Instansi</label>
+            <input type="text" id="add-acc-unit" class="form-input" placeholder="Menyesuaikan role yang dipilih" required>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:var(--color-blue-soft);border:1px solid var(--color-blue-border);font-size:0.82rem;color:var(--color-navy);cursor:pointer;">
+          <input type="checkbox" checked>
+          <span>Kirim tautan aktivasi akun &amp; set password awal otomatis via Email SMTP (→ <code>aktivasi.html</code>).</span>
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px;">
+          <button type="button" class="btn btn--outline" id="cancel-add-account">Batal</button>
+          <button type="submit" class="btn btn--ocean">Buat &amp; Kirim Undangan</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <div id="icc-footer"></div>
 

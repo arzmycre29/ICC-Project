@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Diskusi — Forum ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="forum-detail" data-nav="forum">
+  <div id="icc-navbar"></div>
+
+  <main class="section" style="padding-top:28px;">
+    <div class="container" style="max-width:960px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+        <a href="forum.html" style="font-size:0.88rem;font-weight:600;color:var(--color-ocean);">← Kembali ke Forum Diskusi</a>
+        <a href="#verified-section" class="pill-badge pill-badge--teal" id="jump-verified-link">Lompat ke Jawaban Terverifikasi ↓</a>
+      </div>
+
+      <div id="forum-detail-root" style="display:flex;flex-direction:column;gap:18px;"></div>
+    </div>
+  </main>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

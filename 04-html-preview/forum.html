@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forum Diskusi &amp; Konsultasi Siber — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="forum" data-nav="forum">
+  <div id="icc-navbar"></div>
+
+  <main class="section" style="padding-top:32px;">
+    <div class="container">
+      <div class="forum-header">
+        <div>
+          <div class="text-muted" style="font-size:0.8rem;margin-bottom:4px;">Home / Forum Diskusi</div>
+          <h1 style="font-size:clamp(1.5rem, 3vw, 2rem);">Forum Diskusi &amp; Konsultasi Siber</h1>
+          <p class="text-secondary" style="font-size:0.9rem;margin-top:4px;">Ruang tanya-jawab terbuka UMKM bersama Mentor &amp; Cyber Guardian STEI ITB.</p>
+        </div>
+        <button type="button" class="btn btn--ocean" id="btn-open-create-thread">+ Buat Thread Baru</button>
+      </div>
+
+      <div class="privacy-strip">
+        <span aria-hidden="true">🛡️</span>
+        <span>Demi keamanan usaha Anda, jangan cantumkan kode OTP, password, atau nomor rekening di forum publik.</span>
+      </div>
+
+      <!-- Guest Preview Banner (when in Guest mode) -->
+      <div class="card is-hidden" id="forum-guest-gate" style="padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#FFFBEB;border-color:#FDE68A;">
+        <div>
+          <div style="font-weight:700;font-size:0.9rem;color:var(--color-navy);">Mode Guest (Preview Daftar Topik)</div>
+          <div class="text-secondary" style="font-size:0.82rem;">Masuk dengan akun ITB Cyber Clinic untuk membuat pertanyaan atau membalas diskusi bersama Mentor &amp; Cyber Guardian.</div>
+        </div>
+        <a href="login.html" class="btn btn--navy btn--sm">Masuk ke Platform</a>
+      </div>
+
+      <!-- Search, Segmented Sort, & Grid Categories -->
+      <div class="forum-controls">
+        <div class="forum-search-row">
+          <input type="search" id="forum-search-input" class="form-input" placeholder="Cari topik, kode error, atau modus penipuan..." style="flex:1;">
+          <div class="segmented-3" style="min-width:300px;">
+            <button type="button" class="segmented-btn is-active-navy" data-forum-sort="terbaru">Terbaru</button>
+            <button type="button" class="segmented-btn" data-forum-sort="terpopuler">Terpopuler</button>
+            <button type="button" class="segmented-btn" data-forum-sort="belum">Belum Dijawab</button>
+          </div>
+        </div>
+
+        <div class="forum-cat-grid" id="forum-cat-bar">
+          <button type="button" class="chip-btn is-active-ocean" data-forum-cat="Semua">Semua Topik</button>
+          <button type="button" class="chip-btn" data-forum-cat="Keamanan WhatsApp">Keamanan WhatsApp</button>
+          <button type="button" class="chip-btn" data-forum-cat="Media Sosial">Media Sosial</button>
+          <button type="button" class="chip-btn" data-forum-cat="Transaksi & QRIS">Transaksi &amp; QRIS</button>
+          <button type="button" class="chip-btn" data-forum-cat="Perangkat Kasir">Perangkat Kasir</button>
+          <button type="button" class="chip-btn" data-forum-cat="Pengumuman">Pengumuman</button>
+        </div>
+      </div>
+
+      <!-- 2-Column Content -->
+      <div class="forum-two-col">
+        <div id="forum-thread-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+        <aside style="display:flex;flex-direction:column;gap:18px;">
+          <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px;">
+            <h3 style="font-size:0.95rem;">Navigasi Cepat</h3>
+            <button type="button" class="profile-tab-btn is-active" data-forum-quick="all" style="display:flex;justify-content:space-between;"><span>Semua Diskusi Aktif</span><span id="forum-count-all">5</span></button>
+            <button type="button" class="profile-tab-btn" data-forum-quick="waiting" style="display:flex;justify-content:space-between;"><span>Belum Dijawab Pendamping</span><span class="pill-badge pill-badge--amber" id="forum-count-wait">1</span></button>
+          </div>
+
+          <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px;">
+            <h3 style="font-size:0.95rem;">Etika Konsultasi Aman</h3>
+            <p class="text-secondary" style="font-size:0.82rem;">1. Jangan mencantumkan kode OTP, password, atau PIN perbankan.</p>
+            <p class="text-secondary" style="font-size:0.82rem;">2. Sensor nomor HP/nama pelanggan pada screenshot yang dilampirkan.</p>
+            <p class="text-secondary" style="font-size:0.82rem;">3. Gunakan prefix <strong>[Tanya]</strong> agar cepat ditanggapi Mentor &amp; Cyber Guardian.</p>
+          </div>
+
+          <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+            <h3 style="font-size:0.95rem;">Pendamping Aktif Minggu Ini</h3>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="user-chip__avatar" style="background:var(--color-cobalt);">DR</span>
+                <div>
+                  <div style="font-size:0.82rem;font-weight:700;color:var(--color-navy);">Dr. Rina Wijaya</div>
+                  <span class="role-badge role-badge--mentor">Mentor</span>
+                </div>
+              </div>
+              <span style="font-size:0.75rem;font-weight:600;color:var(--color-teal-text);">19 Solusi</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="user-chip__avatar" style="background:var(--color-ocean);">RA</span>
+                <div>
+                  <div style="font-size:0.82rem;font-weight:700;color:var(--color-navy);">Raka Adi Pratama</div>
+                  <span class="role-badge role-badge--guardian">Cyber Guardian</span>
+                </div>
+              </div>
+              <span style="font-size:0.75rem;font-weight:600;color:var(--color-teal-text);">27 Solusi</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Buat Thread Baru -->
+  <div class="modal-backdrop" id="modal-create-thread" role="dialog" aria-modal="true" aria-labelledby="modal-thread-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--blue" style="margin-bottom:6px;">FORUM DISKUSI</span>
+          <h2 id="modal-thread-title" style="font-size:1.15rem;">Buat Thread Diskusi Baru</h2>
+          <p class="text-secondary" style="font-size:0.82rem;margin-top:2px;">Pilih prefix dan kategori topik agar Mentor &amp; Cyber Guardian mudah membantu.</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-create-thread" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-create-thread" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="new-thread-prefix">Prefix Topik</label>
+            <select id="new-thread-prefix" class="form-input">
+              <option value="Tanya">[Tanya]</option>
+              <option value="Diskusi">[Diskusi]</option>
+              <option value="Share">[Share]</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="new-thread-cat">Kategori Sub-Forum</label>
+            <select id="new-thread-cat" class="form-input">
+              <option value="Keamanan WhatsApp">Keamanan WhatsApp</option>
+              <option value="Media Sosial">Media Sosial</option>
+              <option value="Transaksi & QRIS">Transaksi &amp; QRIS</option>
+              <option value="Perangkat Kasir">Perangkat Kasir</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-thread-title">Judul Thread</label>
+          <input type="text" id="new-thread-title" class="form-input" placeholder="Contoh: Pelanggan kirim file .apk resi paket ke WA toko, apakah aman?" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-thread-body">Isi Pertanyaan / Diskusi</label>
+          <textarea id="new-thread-body" class="form-input" rows="4" placeholder="Ceritakan kronologi singkat atau kendala keamanan digital usaha Anda..." required></textarea>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--color-blue-soft);border:1px solid var(--color-blue-border);font-size:0.8rem;color:var(--color-navy);cursor:pointer;">
+          <input type="checkbox" required checked>
+          <span>Saya memastikan tidak mencantumkan kode OTP, password, atau data sensitif pada thread ini.</span>
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--outline" id="cancel-create-thread">Batal</button>
+          <button type="submit" class="btn btn--ocean">Publikasikan Thread</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
