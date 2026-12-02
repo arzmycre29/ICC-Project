@@ -30,9 +30,13 @@ Workspace untuk pengerjaan **Logo Design** dan **UI/UX Landing Page** project **
 
 ## 📁 Struktur Folder
 
+- `DESIGN.md` & `AGENTS.md` — **Single Source of Truth** Design System & aturan otomatis workspace agar seluruh desain FigCraft dan HTML/CSS selalu konsisten
+- `00-design-system/` — Token terstruktur (`tokens.json`) dan script audit konsistensi (`audit-tokens.ps1`)
 - `00-brief/` — Informasi project, target audiens UMKM, & asumsi awal
 - `01-logo/` — Proses desain logo (brainstorming → eksekusi FigCraft → revisi → `assets/`)
 - `02-landing-page/` — Proses desain UI/UX landing page (planning → eksekusi FigCraft → revisi → `assets/`)
+- `03-core-pages/` — Proses desain UI/UX Core Pages & Forum Diskusi (planning → eksekusi FigCraft → revisi → `assets/`)
+- `04-html-preview/` — Preview interaktif HTML, CSS (berbasis token), & JS
 
 ---
 
