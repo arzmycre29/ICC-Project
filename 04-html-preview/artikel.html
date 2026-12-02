@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikel, Tips Keamanan, &amp; Berita Program — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="artikel" data-nav="artikel">
+  <div id="icc-navbar"></div>
+
+  <main class="section" style="padding-top:32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Artikel &amp; Berita</span>
+      </nav>
+
+      <h1 style="font-size:clamp(1.6rem,2.8vw,2.15rem);font-weight:800;">Artikel, Tips Keamanan, &amp; Berita Program</h1>
+      <p class="section-subtitle">
+        Informasi terpercaya, panduan praktis harian untuk pelaku UMKM, serta pengumuman resmi dari tim Content Creator STEI ITB.
+      </p>
+
+      <div class="artikel-toolbar">
+        <form class="artikel-search" id="artikel-search-form" role="search">
+          <img src="assets/icons/Search.svg" alt="" width="16" height="16" style="opacity:0.6;">
+          <input type="search" id="artikel-search-input" placeholder="Cari judul artikel atau tips..." aria-label="Cari artikel">
+          <button type="submit" class="btn btn--ocean btn--sm">Cari</button>
+        </form>
+
+        <div class="filter-bar__group mobile-grid-2x2" role="group" aria-label="Filter Kategori Artikel">
+          <button type="button" class="filter-pill is-active" data-art-cat="Semua">Semua Artikel</button>
+          <button type="button" class="filter-pill" data-art-cat="Tips Keamanan">Tips Keamanan</button>
+          <button type="button" class="filter-pill" data-art-cat="Berita Program">Berita Program</button>
+          <button type="button" class="filter-pill" data-art-cat="Pengumuman">Pengumuman</button>
+        </div>
+      </div>
+
+      <!-- Featured Article -->
+      <article class="card featured-article" id="featured-article-box">
+        <div class="featured-article__cover">
+          <span class="pill-badge" style="background:rgba(255,255,255,0.18);color:#fff;align-self:flex-start;">ARTIKEL PILIHAN</span>
+          <div>
+            <img src="assets/logo-plain.png" alt="" style="height:44px;margin-bottom:10px;filter:brightness(0) invert(1);opacity:0.9;">
+            <div style="font-size:0.84rem;opacity:0.88;">STEI ITB × The Asia Foundation</div>
+          </div>
+        </div>
+        <div class="featured-article__body">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.8rem;color:var(--color-text-muted);">
+            <span class="pill-badge pill-badge--blue">Berita Program</span>
+            <span>20 Nov 2026 • 5 menit baca</span>
+          </div>
+          <h2 style="font-size:1.4rem;">STEI ITB &amp; The Asia Foundation Luncurkan Program Pendampingan Keamanan Siber UMKM</h2>
+          <p class="text-secondary" style="font-size:0.9rem;">
+            Kolaborasi strategis ini menghadirkan pelatihan praktis, kelas terstruktur bersama Mentor &amp; Cyber Guardian mahasiswa ITB, serta forum konsultasi bagi pelaku UMKM di seluruh Indonesia.
+          </p>
+          <div style="margin-top:6px;">
+            <a href="artikel-detail.html?slug=stei-itb-asia-foundation-luncurkan-program" class="btn btn--navy btn--sm">Baca Artikel Selengkapnya →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article Grid -->
+      <div class="cards-grid-3" id="artikel-list-grid" style="margin-top:26px;"></div>
+
+      <!-- Pagination -->
+      <nav class="pagination" aria-label="Navigasi Halaman">
+        <button type="button" class="page-btn is-active" aria-current="page">1</button>
+        <button type="button" class="page-btn">2</button>
+        <button type="button" class="page-btn">3</button>
+        <button type="button" class="page-btn" aria-label="Halaman berikutnya">›</button>
+      </nav>
+    </div>
+  </main>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

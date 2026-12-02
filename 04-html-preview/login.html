@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk ke Platform — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="login">
+  <header class="auth-header">
+    <div class="container auth-header__inner">
+      <a href="index.html" class="navbar__brand">
+        <img src="assets/BrandLogo.png" alt="ITB Cyber Clinic">
+      </a>
+      <a href="index.html" style="font-size:0.86rem;font-weight:600;">← Kembali ke Beranda</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-split">
+      <div class="auth-split__brand">
+        <div>
+          <img src="assets/logo-footer-white.png" alt="ITB Cyber Clinic" style="height:44px;margin-bottom:16px;">
+          <span class="eyebrow-badge" style="background:rgba(255,255,255,0.16);color:#fff;text-transform:none;">STEI ITB × The Asia Foundation</span>
+          <h1>Portal Pembelajaran &amp; Konsultasi Keamanan Siber UMKM</h1>
+          <p>
+            Masuk dengan akun yang telah didaftarkan oleh Admin ITB Cyber Clinic untuk mengakses materi, kelas, kuis, dan forum diskusi.
+          </p>
+        </div>
+
+        <div class="auth-rbac-box">
+          <strong>Single Login Portal (RBAC)</strong>
+          <div style="opacity:0.85;margin-top:4px;">UMKM • Cyber Guardian • Mentor • Content Creator • Super Admin</div>
+        </div>
+      </div>
+
+      <form class="auth-split__form" id="login-form">
+        <div>
+          <span class="eyebrow-badge">Masuk ke Akun</span>
+          <h2 style="font-size:1.5rem;margin-top:10px;">Selamat Datang Kembali</h2>
+          <p class="text-secondary" style="font-size:0.88rem;margin-top:4px;">Gunakan email dan password akun ITB Cyber Clinic Anda.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-email">Alamat Email</label>
+          <input type="email" id="login-email" class="form-input" value="budi.umkm@contoh.id" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="login-password" class="form-input" value="CyberClinic2026!" style="padding-right:86px;" required>
+            <button type="button" class="input-toggle" data-toggle-password="login-password">Tampilkan</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-role-demo">Simulasi Role Login (Khusus Preview)</label>
+          <select id="login-role-demo" class="form-select">
+            <option value="umkm">UMKM / Registered User (Budi Santoso)</option>
+            <option value="mentor">Mentor (Dr. Rina Wijaya)</option>
+            <option value="guardian">Cyber Guardian (Raka Adi Pratama)</option>
+            <option value="creator">Content Creator (Nadia Salsabila)</option>
+            <option value="admin">Super Admin (Admin STEI ITB)</option>
+          </select>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.82rem;">
+          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--color-text-secondary);">
+            <input type="checkbox" checked style="accent-color:var(--color-ocean);"> Ingat saya
+          </label>
+          <a href="lupa-password.html" style="font-weight:600;">Lupa Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn--navy btn--rect btn--full">Masuk ke Platform</button>
+
+        <div class="auth-notice">
+          <strong>Belum memiliki akun?</strong>
+          Seluruh akun peserta UMKM, Cyber Guardian, Mentor, dan Content Creator dibuat dan dikelola oleh Admin STEI ITB. Sudah menerima undangan email? <a href="aktivasi.html" style="font-weight:600;">Aktivasi akun di sini →</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktivasi Akun Baru — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="aktivasi">
+  <header class="auth-header">
+    <div class="container auth-header__inner">
+      <a href="index.html" class="navbar__brand">
+        <img src="assets/BrandLogo.png" alt="ITB Cyber Clinic">
+      </a>
+      <a href="login.html" style="font-size:0.86rem;font-weight:600;">← Kembali ke Login</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <form class="auth-card" id="aktivasi-form">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span class="eyebrow-badge">Aktivasi Akun Baru</span>
+        <span class="role-badge role-badge--umkm">Role: UMKM</span>
+      </div>
+
+      <div>
+        <h1 style="font-size:1.4rem;">Atur Password Pertama Anda</h1>
+        <p class="text-secondary" style="font-size:0.86rem;margin-top:6px;">
+          Admin ITB Cyber Clinic telah membuatkan akun untuk <strong>budi.umkm@contoh.id</strong>. Buat password pribadi untuk mulai menggunakan platform.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label-row">
+          <label class="form-label" for="aktivasi-email">Email Terdaftar</label>
+          <span class="form-tag">Dikelola Admin</span>
+        </div>
+        <input type="email" id="aktivasi-email" class="form-input" value="budi.umkm@contoh.id" readonly>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="aktivasi-pw">Password Baru</label>
+        <div class="input-wrap">
+          <input type="password" id="aktivasi-pw" class="form-input" placeholder="Minimal 8 karakter, huruf &amp; angka" style="padding-right:86px;" required>
+          <button type="button" class="input-toggle" data-toggle-password="aktivasi-pw">Tampilkan</button>
+        </div>
+        <div class="strength-meter" aria-label="Kekuatan Password">
+          <span class="strength-meter__bar"></span>
+          <span class="strength-meter__bar"></span>
+          <span class="strength-meter__bar"></span>
+          <span class="strength-meter__label" id="pw-strength-label">Min 8 chr</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="aktivasi-pw-confirm">Konfirmasi Password Baru</label>
+        <input type="password" id="aktivasi-pw-confirm" class="form-input" placeholder="Ulangi password baru" required>
+      </div>
+
+      <button type="submit" class="btn btn--ocean btn--rect btn--full">Aktifkan Akun &amp; Masuk</button>
+    </form>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

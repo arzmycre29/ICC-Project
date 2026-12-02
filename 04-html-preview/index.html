@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITB Cyber Clinic — Pusat Pembelajaran &amp; Konsultasi Keamanan Siber UMKM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="home" data-nav="home">
+  <div id="icc-navbar"></div>
+
+  <main>
+    <!-- HERO SECTION (Opsi B — Enhanced Proper) -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <span class="eyebrow-badge eyebrow-badge--solid">STEI ITB × The Asia Foundation</span>
+            <h1 class="hero__title">ITB CYBER CLINIC</h1>
+            <p class="hero__subtitle">
+              Pusat Pembelajaran, Konsultasi, &amp; Assessment Keamanan Siber untuk UMKM Indonesia
+            </p>
+
+            <form class="hero-search" id="hero-search-form" role="search">
+              <img src="assets/icons/Search.svg" alt="" class="hero-search__icon">
+              <input
+                type="search"
+                id="hero-search-input"
+                class="hero-search__input"
+                placeholder="Cari materi pelatihan, artikel, atau topik forum..."
+                aria-label="Cari materi pelatihan, artikel, atau topik forum"
+              >
+              <button type="submit" class="btn btn--ocean btn--sm">Cari</button>
+            </form>
+
+            <div class="hero-topics">
+              <span class="hero-topics__label">Topik Populer:</span>
+              <div class="hero-topics__grid">
+                <button type="button" class="topic-chip" data-quick-topic="Phishing">Anti-Phishing</button>
+                <button type="button" class="topic-chip" data-quick-topic="WhatsApp">Keamanan WhatsApp</button>
+                <button type="button" class="topic-chip" data-quick-topic="2FA">Password &amp; 2FA</button>
+                <button type="button" class="topic-chip" data-quick-topic="QRIS">Transaksi Aman</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual">
+            <img src="assets/Hero_Illustration.png" alt="Ilustrasi Pendampingan Keamanan Siber UMKM bersama Mentor dan Cyber Guardian STEI ITB">
+          </div>
+        </div>
+
+        <!-- 4 QUICK-ACCESS PILLAR CARDS -->
+        <div class="pillars-grid">
+          <a href="#materi" class="card card--hover pillar-card">
+            <div class="pillar-card__head">
+              <span class="pillar-card__icon"><img src="assets/icons/materi.svg" alt=""></span>
+              <h2 class="pillar-card__title">MATERI PDF &amp; VIDEO</h2>
+            </div>
+            <p class="pillar-card__desc">Panduan praktis siap unduh &amp; video tutorial non-teknis.</p>
+          </a>
+          <a href="#kelas" class="card card--hover pillar-card">
+            <div class="pillar-card__head">
+              <span class="pillar-card__icon"><img src="assets/icons/kelas.svg" alt=""></span>
+              <h2 class="pillar-card__title">KELAS &amp; KUIS</h2>
+            </div>
+            <p class="pillar-card__desc">Belajar terstruktur per kelas + assessment skor otomatis.</p>
+          </a>
+          <a href="#forum" class="card card--hover pillar-card">
+            <div class="pillar-card__head">
+              <span class="pillar-card__icon"><img src="assets/icons/diskusi.svg" alt=""></span>
+              <h2 class="pillar-card__title">FORUM DISKUSI</h2>
+            </div>
+            <p class="pillar-card__desc">Tanya jawab langsung dengan Cyber Guardian (Mentor ITB).</p>
+          </a>
+          <a href="artikel.html" class="card card--hover pillar-card">
+            <div class="pillar-card__head">
+              <span class="pillar-card__icon"><img src="assets/icons/artikel.svg" alt=""></span>
+              <h2 class="pillar-card__title">ARTIKEL &amp; BERITA</h2>
+            </div>
+            <p class="pillar-card__desc">Tips keamanan bisnis &amp; pengumuman terbaru STEI ITB.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION PUSAT MATERI PEMBELAJARAN -->
+    <section id="materi" class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-badge">Pusat Materi Pembelajaran</span>
+            <h2 class="section-title">Pelajari Panduan Praktis PDF &amp; Video</h2>
+          </div>
+          <a href="login.html" class="btn btn--outline btn--sm">Lihat Semua Materi →</a>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-bar__group" role="group" aria-label="Filter Format Materi">
+            <button type="button" class="filter-pill is-active" data-materi-format="Semua">Semua Format</button>
+            <button type="button" class="filter-pill" data-materi-format="PDF">Dokumen PDF</button>
+            <button type="button" class="filter-pill" data-materi-format="Video">Video Belajar</button>
+          </div>
+          <span class="filter-bar__sep" aria-hidden="true"></span>
+          <div class="filter-bar__group mobile-grid-2x2" role="group" aria-label="Filter Kategori Materi">
+            <button type="button" class="filter-pill is-active-ocean" data-materi-topic="Semua">Semua Topik</button>
+            <button type="button" class="filter-pill" data-materi-topic="Keamanan Akun">Keamanan Akun</button>
+            <button type="button" class="filter-pill" data-materi-topic="Anti-Phishing">Anti-Phishing</button>
+            <button type="button" class="filter-pill" data-materi-topic="Transaksi & POS">Transaksi &amp; POS</button>
+          </div>
+        </div>
+
+        <div class="cards-grid-3" id="materi-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION KELAS TERSTRUKTUR & CYBER GUARDIAN -->
+    <section id="kelas" class="section section--tinted">
+      <div class="container">
+        <div class="kelas-box">
+          <div>
+            <span class="eyebrow-badge" style="background:#fff;">Kelas Terstruktur &amp; Assessment</span>
+            <h2 class="section-title">Belajar Bersama Mentor &amp; Cyber Guardian ITB</h2>
+            <p class="section-subtitle">
+              Kelas dibuat oleh Admin dan didampingi langsung oleh Mentor serta Cyber Guardian mahasiswa STEI ITB untuk memandu UMKM dari materi dasar hingga evaluasi kuis.
+            </p>
+            <ul class="kelas-steps">
+              <li><span class="kelas-steps__num">1</span>Materi kelas dialokasikan terstruktur sesuai tingkat kebutuhan UMKM</li>
+              <li><span class="kelas-steps__num">2</span>Assessment / kuis sederhana dengan perhitungan skor otomatis</li>
+              <li><span class="kelas-steps__num">3</span>Log aktivitas &amp; progres belajar terpantau oleh peserta dan mentor</li>
+            </ul>
+            <a href="login.html" class="btn btn--navy">Jelajahi Program Kelas</a>
+          </div>
+
+          <div class="kelas-preview-card">
+            <div class="kelas-preview-card__top">
+              <span class="pill-badge pill-badge--teal">Batch Aktif • Gratis UMKM</span>
+              <span class="pill-badge pill-badge--blue">Mentor &amp; Cyber Guardian ITB</span>
+            </div>
+            <h3 style="font-size:1.1rem;">Kelas Fundamental Keamanan Digital UMKM</h3>
+            <div class="progress-row">
+              <span>Progres Pembelajaran</span>
+              <span style="color:var(--color-teal-text);">75% Selesai</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="quiz-mini">
+              <div>
+                <div style="font-weight:700;font-size:0.86rem;color:var(--color-navy);">Kuis Modul 2: Deteksi Phishing</div>
+                <div style="font-size:0.76rem;color:var(--color-text-muted);">Skor otomatis tercatat di log aktivitas</div>
+              </div>
+              <span class="pill-badge pill-badge--navy">Skor: 85 / 100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION FORUM DISKUSI TERBUKA -->
+    <section id="forum" class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-badge">Forum Diskusi Terbuka</span>
+            <h2 class="section-title">Tanya Jawab Aman &amp; Terstruktur Bersama Mentor</h2>
+          </div>
+          <a href="login.html" class="btn btn--outline btn--sm">Buka Forum Diskusi →</a>
+        </div>
+
+        <div class="cards-grid-3" id="forum-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION PORTAL ARTIKEL & BERITA -->
+    <section id="artikel" class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-badge">Portal Artikel &amp; Berita</span>
+            <h2 class="section-title">Wawasan, Tips Bisnis, &amp; Pengumuman Terbaru</h2>
+          </div>
+          <a href="artikel.html" class="btn btn--outline btn--sm">Semua Artikel →</a>
+        </div>
+
+        <div class="filter-bar__group mobile-grid-2x2" style="margin-bottom:22px;" role="group" aria-label="Filter Artikel">
+          <button type="button" class="filter-pill is-active" data-landing-artcat="Semua">Semua Artikel</button>
+          <button type="button" class="filter-pill" data-landing-artcat="Tips Keamanan">Tips Keamanan</button>
+          <button type="button" class="filter-pill" data-landing-artcat="Berita Program">Berita Program</button>
+          <button type="button" class="filter-pill" data-landing-artcat="Pengumuman">Pengumuman</button>
+        </div>
+
+        <div class="cards-grid-3" id="landing-artikel-grid"></div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="section section--white" style="padding-top:24px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 class="cta-banner__title">Siap Mengamankan Usaha UMKM Anda Hari Ini?</h2>
+            <p class="cta-banner__desc">
+              Masuk dengan akun yang telah didaftarkan Admin ITB Cyber Clinic untuk mengakses materi PDF, video, kelas &amp; kuis, serta forum bersama Mentor &amp; Cyber Guardian.
+            </p>
+          </div>
+          <div class="cta-banner__actions">
+            <a href="login.html" class="btn btn--white">Masuk ke Platform</a>
+            <a href="artikel.html" class="btn btn--outline-white">Baca Artikel Publik</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

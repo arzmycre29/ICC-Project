@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil &amp; Pengaturan Akun — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="profil">
+  <div id="icc-navbar"></div>
+
+  <main class="section" style="padding-top:32px;">
+    <div class="container">
+      <!-- Profile Summary Card -->
+      <section class="card profile-summary" aria-label="Ringkasan Akun">
+        <div class="profile-summary__left">
+          <div class="profile-avatar-lg" id="prof-avatar">BS</div>
+          <div>
+            <div class="profile-summary__name-row">
+              <h1 id="prof-summary-name" style="font-size:1.3rem;">Budi Santoso</h1>
+              <span class="role-badge role-badge--umkm" id="prof-role-badge">UMKM / Registered User</span>
+            </div>
+            <div class="profile-summary__meta">
+              <span id="prof-summary-email">budi.umkm@contoh.id</span>
+              <span class="profile-summary__dot" aria-hidden="true">•</span>
+              <span id="prof-summary-business">Toko Batik Nusantara</span>
+            </div>
+          </div>
+        </div>
+
+        <span class="pill-badge pill-badge--teal profile-status-pill">● Akun Aktif (Terverifikasi Admin)</span>
+      </section>
+
+      <!-- Tabs & Content -->
+      <div class="profile-layout">
+        <nav class="profile-tabs" aria-label="Menu Pengaturan Profil">
+          <button type="button" class="profile-tab-btn is-active" data-prof-tab="dasar">Profil Dasar</button>
+          <button type="button" class="profile-tab-btn" data-prof-tab="keamanan">Keamanan Akun</button>
+          <button type="button" class="profile-tab-btn" data-prof-tab="notifikasi">Preferensi Notifikasi</button>
+        </nav>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <!-- Tab 1: Profil Dasar -->
+          <section class="card profile-panel" data-prof-panel="dasar">
+            <h2 style="font-size:1.15rem;margin-bottom:18px;">Informasi Profil Dasar</h2>
+            <form id="form-profil-dasar" style="display:flex;flex-direction:column;gap:16px;">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="input-nama">Nama Lengkap</label>
+                  <input type="text" id="input-nama" class="form-input" value="Budi Santoso" required>
+                </div>
+                <div class="form-group">
+                  <div class="form-label-row">
+                    <label class="form-label" for="input-email">Email Akun</label>
+                    <span class="form-tag">Dikelola Admin</span>
+                  </div>
+                  <input type="email" id="input-email" class="form-input" value="budi.umkm@contoh.id" readonly>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="input-usaha">Nama Usaha UMKM / Unit</label>
+                  <input type="text" id="input-usaha" class="form-input" value="Toko Batik Nusantara">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="input-wa">Nomor WhatsApp</label>
+                  <input type="tel" id="input-wa" class="form-input" value="0812-3456-7890">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-kategori">Kategori / Bidang Usaha</label>
+                <input type="text" id="input-kategori" class="form-input" value="Fashion &amp; Kerajinan — Toko Online &amp; Offline">
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+                <button type="submit" class="btn btn--navy btn--rect">Simpan Perubahan</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Tab 2: Keamanan Akun -->
+          <section class="card profile-panel is-hidden" data-prof-panel="keamanan">
+            <h2 style="font-size:1.15rem;margin-bottom:18px;">Keamanan Akun &amp; Password</h2>
+            <form id="form-profil-password" style="display:flex;flex-direction:column;gap:16px;">
+              <div class="form-group">
+                <label class="form-label" for="prof-pw-current">Password Saat Ini</label>
+                <div class="input-wrap">
+                  <input type="password" id="prof-pw-current" class="form-input" value="CyberClinic2026!" style="padding-right:86px;" required>
+                  <button type="button" class="input-toggle" data-toggle-password="prof-pw-current">Tampilkan</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="prof-pw-new">Password Baru</label>
+                  <input type="password" id="prof-pw-new" class="form-input" placeholder="Minimal 8 karakter" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-pw-confirm">Konfirmasi Password Baru</label>
+                  <input type="password" id="prof-pw-confirm" class="form-input" placeholder="Ulangi password baru" required>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+                <button type="submit" class="btn btn--ocean btn--rect">Perbarui Password</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Tab 3: Preferensi Notifikasi -->
+          <section class="card profile-panel is-hidden" data-prof-panel="notifikasi">
+            <h2 style="font-size:1.15rem;margin-bottom:18px;">Preferensi Notifikasi (In-App &amp; Email SMTP)</h2>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="pref-row">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem;color:var(--color-navy);">Notifikasi Balasan Forum Diskusi</div>
+                  <div class="text-secondary" style="font-size:0.82rem;">Dapatkan pemberitahuan saat Mentor atau Cyber Guardian membalas pertanyaan Anda.</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked data-pref-toggle>
+                  <span class="switch__slider"></span>
+                </label>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem;color:var(--color-navy);">Pembaruan Materi &amp; Kuis Kelas</div>
+                  <div class="text-secondary" style="font-size:0.82rem;">Info otomatis saat materi atau kuis baru ditambahkan ke kelas yang Anda ikuti.</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked data-pref-toggle>
+                  <span class="switch__slider"></span>
+                </label>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem;color:var(--color-navy);">Email Pengumuman &amp; Artikel Baru (SMTP)</div>
+                  <div class="text-secondary" style="font-size:0.82rem;">Ringkasan berita dan tips keamanan siber terbaru dari STEI ITB.</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" data-pref-toggle>
+                  <span class="switch__slider"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Artikel — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="artikel-detail" data-nav="artikel">
+  <div id="icc-navbar"></div>
+
+  <main class="section section--white" style="padding-top:32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="artikel.html">Artikel &amp; Berita</a>
+        <span>/</span>
+        <span id="detail-breadcrumb-cat">Tips Keamanan</span>
+      </nav>
+
+      <!-- Layout 2 Kolom Editorial Desktop (sesuai revisi FigCraft v3) -->
+      <div class="detail-grid">
+        <article>
+          <span class="pill-badge pill-badge--blue" id="detail-category">Tips Keamanan</span>
+          <h1 id="detail-title" style="font-size:clamp(1.55rem,2.6vw,2.1rem);margin-top:12px;">
+            5 Kebiasaan Sederhana Agar Akun Marketplace Toko Tidak Mudah Diretas
+          </h1>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding-bottom:16px;border-bottom:1px solid var(--color-border);">
+            <span class="text-muted" id="detail-meta" style="font-size:0.84rem;">
+              Ditulis oleh Tim Content Creator — STEI ITB • 18 Nov 2026 • 4 menit baca
+            </span>
+            <button type="button" class="link-btn" id="detail-copy-link">Salin Link</button>
+          </div>
+
+          <div class="detail-cover">
+            <img src="assets/logo-plain.png" alt="" style="height:56px;filter:brightness(0) invert(1);">
+            <div style="font-family:var(--font-heading);font-weight:700;font-size:1.05rem;">
+              Panduan Praktis Keamanan Akun Toko Online UMKM
+            </div>
+          </div>
+
+          <div class="detail-prose">
+            <p>
+              Pembajakan akun marketplace dan media sosial usaha sering kali berawal dari hal sederhana: password yang terlalu mudah ditebak, tidak aktifnya verifikasi dua langkah (2FA), atau admin toko yang tidak sengaja membagikan kode OTP kepada pihak yang menyamar sebagai kurir maupun tim dukungan.
+            </p>
+
+            <h2>1. Pisahkan Nomor Admin Toko &amp; Nomor Pribadi Pemilik</h2>
+            <p>
+              Gunakan email dan nomor telepon khusus bisnis untuk mendaftarkan akun Shopee, Tokopedia, maupun WhatsApp Business. Dengan pemisahan ini, risiko pengambilalihan akun saat pergantian admin toko dapat ditekan secara signifikan.
+            </p>
+
+            <h2>2. Aktifkan Verifikasi 2 Langkah (2FA) di Semua Platform</h2>
+            <p>
+              Meskipun password sempat bocor, fitur 2FA memastikan pelaku tidak bisa masuk tanpa persetujuan dari perangkat utama pemilik usaha. Prioritaskan aplikasi autentikator dibanding SMS bila tersedia.
+            </p>
+
+            <div class="callout-box">
+              <h3>Checklist Cepat untuk Pemilik UMKM</h3>
+              <ul>
+                <li>Aktifkan Verifikasi 2 Langkah (2FA) pada seluruh akun toko &amp; WhatsApp Business.</li>
+                <li>Jangan pernah memberikan kode OTP 6 digit kepada siapa pun, termasuk yang mengaku kurir/CS.</li>
+                <li>Gunakan password berbeda minimal 10 karakter untuk setiap platform usaha.</li>
+                <li>Lakukan audit daftar perangkat yang terhubung (*Linked Devices*) minimal sebulan sekali.</li>
+              </ul>
+            </div>
+
+            <h2>3. Rutin Cek Riwayat Login &amp; Konsultasikan Temuan Mencurigakan</h2>
+            <p>
+              Jika Anda menerima file mencurigakan seperti berkas berakhiran <code>.apk</code> atau tautan verifikasi yang meminta data rekening, segera hentikan interaksi dan diskusikan di Forum ITB Cyber Clinic agar dapat ditinjau oleh Mentor &amp; Cyber Guardian.
+            </p>
+          </div>
+        </article>
+
+        <!-- Sidebar Kanan: Artikel Terkait + Mini CTA -->
+        <aside class="detail-sidebar" aria-label="Artikel Terkait dan Akses Platform">
+          <h2 style="font-size:1.05rem;">Artikel Terkait Lainnya</h2>
+          <div id="detail-related-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+          <div class="sidebar-cta">
+            <span class="eyebrow-badge" style="background:#fff;align-self:flex-start;">Akses Peserta</span>
+            <h3 style="font-size:1.02rem;">Butuh Panduan Lebih Lanjut?</h3>
+            <p class="text-secondary" style="font-size:0.84rem;">
+              Masuk ke platform untuk mengunduh materi PDF, menonton video, mengikuti kelas &amp; kuis, serta berdiskusi bersama Mentor &amp; Cyber Guardian ITB.
+            </p>
+            <a href="login.html" class="btn btn--navy btn--rect btn--full">Masuk ke Platform</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
