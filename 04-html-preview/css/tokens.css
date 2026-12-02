@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ITB Cyber Clinic — Design Tokens
-   Synced with FigCraft Design System (v4 Landing + v3 Core Pages)
+   ITB Cyber Clinic — Design Tokens (v1.0)
+   Single Source of Truth: DESIGN.md & 00-design-system/tokens.json
    ========================================================================== */
 
 :root {
@@ -25,21 +25,65 @@
   --color-text-muted: #64748B;
 
   /* Semantic & Soft Tints */
+  --color-blue-tint: #F4F9FF;
   --color-blue-soft: #EBF5FF;
   --color-blue-border: #BFDBFE;
+  --color-sky-soft: #E0F2FE;
+  --color-sky-text: #0369A1;
   --color-teal-soft: #E6F8F5;
   --color-teal-text: #0D8A7C;
   --color-teal-border: #A7F3D0;
   --color-amber-soft: #FEF3C7;
   --color-amber-text: #B45309;
+  --color-amber-border: #FDE68A;
   --color-purple-soft: #F3E8FF;
   --color-purple-text: #7E22CE;
+  --color-purple-border: #E9D5FF;
   --color-red: #EF4444;
+  --color-red-text: #B91C1C;
   --color-red-soft: #FEF2F2;
+  --color-red-border: #FECACA;
 
-  /* Typography */
+  /* Typography Families */
   --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Typography Scale (9 Locked Steps) */
+  --text-2xs: 0.6875rem;                      /* 11px */
+  --text-xs: 0.75rem;                         /* 12px */
+  --text-sm: 0.8125rem;                       /* 13px */
+  --text-md: 0.875rem;                        /* 14px */
+  --text-base: 0.9375rem;                     /* 15px */
+  --text-lg: 1.0625rem;                       /* 17px */
+  --text-xl: 1.25rem;                         /* 20px */
+  --text-2xl: clamp(1.45rem, 2.4vw, 1.85rem); /* 23-30px */
+  --text-display: clamp(2.1rem, 4vw, 3rem);   /* 34-48px */
+
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
 
   /* Radii */
   --radius-xs: 6px;

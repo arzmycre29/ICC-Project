@@ -16,7 +16,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.6;
   color: var(--color-text-dark);
   background-color: var(--color-bg);
@@ -98,8 +98,8 @@ p {
 }
 
 .section-title {
-  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
-  font-weight: 700;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
   letter-spacing: -0.02em;
   margin-top: 10px;
 }
@@ -107,7 +107,7 @@ p {
 .section-subtitle {
   color: var(--color-text-secondary);
   margin-top: 6px;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 /* Utilities */
