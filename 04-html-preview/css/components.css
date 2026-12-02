@@ -60,6 +60,62 @@
   color: var(--color-text-secondary);
 }
 
+.pill-badge--amber {
+  background: var(--color-amber-soft);
+  color: var(--color-amber-text);
+  border: 1px solid #FDE68A;
+}
+
+.pill-badge--purple {
+  background: var(--color-purple-soft);
+  color: var(--color-purple-text);
+  border: 1px solid #E9D5FF;
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.chip-btn:hover {
+  border-color: var(--color-ocean);
+  color: var(--color-ocean);
+  background: var(--color-blue-soft);
+}
+
+.chip-btn.is-active {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.chip-btn.is-active-ocean {
+  background: var(--color-ocean);
+  border-color: var(--color-ocean);
+  color: var(--color-white);
+}
+
+textarea.form-input {
+  height: auto;
+  min-height: 112px;
+  padding: 12px 14px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
 /* ---- 5 Role Badges (Logged-In) ---- */
 .role-badge {
   display: inline-flex;
