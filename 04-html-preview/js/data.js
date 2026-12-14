@@ -31,7 +31,7 @@ window.ICC_DATA = {
       notifPrefs: [
         { title: 'Notifikasi Balasan Forum Diskusi', desc: 'Pemberitahuan saat Mentor atau Cyber Guardian membalas pertanyaan Anda.', checked: true },
         { title: 'Pembaruan Materi & Kuis Kelas', desc: 'Info otomatis saat materi atau kuis baru ditambahkan ke kelas Anda.', checked: true },
-        { title: 'Email Pengumuman & Artikel Baru (SMTP)', desc: 'Ringkasan berita dan tips keamanan siber terbaru dari STEI ITB.', checked: false }
+        { title: 'Notifikasi Pengumuman & Artikel Baru (WhatsApp)', desc: 'Ringkasan berita dan tips keamanan siber terbaru dari STEI ITB.', checked: false }
       ],
       user: {
         initials: 'BS',
@@ -61,7 +61,7 @@ window.ICC_DATA = {
       notifPrefs: [
         { title: 'Pertanyaan Baru UMKM di Forum Diskusi', desc: 'Pemberitahuan saat ada thread UMKM yang belum dijawab pendamping.', checked: true },
         { title: 'Pengumpulan Kuis & Progres Peserta Kelas', desc: 'Ringkasan skor otomatis kuis peserta pada kelas ampuan Anda.', checked: true },
-        { title: 'Pengumuman Jadwal Program (SMTP)', desc: 'Info jadwal mentoring dan pembaruan kurikulum dari Admin.', checked: true }
+        { title: 'Pengumuman Jadwal Program (WhatsApp)', desc: 'Info jadwal mentoring dan pembaruan kurikulum dari Admin.', checked: true }
       ],
       user: {
         initials: 'DR',
@@ -91,7 +91,7 @@ window.ICC_DATA = {
       notifPrefs: [
         { title: 'Antrean Pertanyaan UMKM Belum Dijawab', desc: 'Notifikasi cepat saat ada thread baru yang butuh verifikasi Cyber Guardian.', checked: true },
         { title: 'Penugasan Kelas & Pembaruan Materi', desc: 'Info saat Admin atau Mentor menugaskan Anda ke kelas baru.', checked: true },
-        { title: 'Ringkasan Mingguan Pendampingan (SMTP)', desc: 'Rekap jumlah solusi forum dan progres peserta dampingan.', checked: false }
+        { title: 'Ringkasan Mingguan Pendampingan (WhatsApp)', desc: 'Rekap jumlah solusi forum dan progres peserta dampingan.', checked: false }
       ],
       user: {
         initials: 'RA',
@@ -121,7 +121,7 @@ window.ICC_DATA = {
       notifPrefs: [
         { title: 'Status Review & Publikasi Artikel', desc: 'Notifikasi saat artikel terjadwal berhasil terbit di Portal Publik.', checked: true },
         { title: 'Permintaan Pengumuman dari Admin', desc: 'Info saat Admin meminta publikasi berita program atau jadwal batch.', checked: true },
-        { title: 'Statistik Pembaca Artikel Mingguan (SMTP)', desc: 'Ringkasan artikel paling banyak dibaca oleh UMKM dan publik.', checked: false }
+        { title: 'Statistik Pembaca Artikel Mingguan (WhatsApp)', desc: 'Ringkasan artikel paling banyak dibaca oleh UMKM dan publik.', checked: false }
       ],
       user: {
         initials: 'NS',
@@ -147,13 +147,14 @@ window.ICC_DATA = {
         { id: 'admin-akun', label: 'Manajemen Akun' },
         { id: 'admin-kelas', label: 'Kelola Kelas' },
         { id: 'admin-moderasi', label: 'Moderasi Forum' },
-        { id: 'admin-artikel', label: 'Kelola Artikel' }
+        { id: 'admin-artikel', label: 'Kelola Artikel' },
+        { id: 'admin-master', label: 'Master Data & Pengaturan' }
       ],
       fieldLabels: { business: 'Unit / Jabatan', category: 'Tanggung Jawab Sistem' },
       notifPrefs: [
         { title: 'Laporan Moderasi Forum & Keamanan', desc: 'Notifikasi instan jika ada thread/komentar yang dilaporkan pengguna.', checked: true },
         { title: 'Status Aktivasi Akun Pengguna Baru', desc: 'Pemberitahuan saat akun undangan selesai aktivasi password awal.', checked: true },
-        { title: 'Ringkasan Aktivitas Harian Platform (SMTP)', desc: 'Laporan jumlah login, kelas aktif, dan diskusi forum harian.', checked: false }
+        { title: 'Ringkasan Aktivitas Harian Platform (WhatsApp)', desc: 'Laporan jumlah login, kelas aktif, dan diskusi forum harian.', checked: false }
       ],
       user: {
         initials: 'AD',
@@ -171,51 +172,383 @@ window.ICC_DATA = {
       id: 'm1',
       format: 'PDF',
       category: 'Keamanan Akun',
+      classId: 'cls-1',
       title: 'Checklist Mengamankan WhatsApp Business & Akun Toko Online',
       meta: '12 Halaman PDF • Cloud Storage',
-      duration: null
+      pages: '12 Halaman',
+      embedLabel: 'Cloud Storage PDF • 1.4 MB',
+      duration: null,
+      summary: 'Daftar periksa praktis langkah demi langkah untuk mengaktifkan verifikasi dua langkah (2FA), memisahkan nomor admin dari nomor pribadi, dan mengamankan perangkat WhatsApp Web kasir.',
+      keyPoints: [
+        'Aktifkan PIN Verifikasi Dua Langkah (6 digit) di WhatsApp Business dan catat email pemulihan resmi.',
+        'Pisahkan nomor WhatsApp admin toko dari nomor pribadi pemilik yang terhubung ke m-banking.',
+        'Periksa menu Perangkat Tertaut secara rutin setiap akhir pekan dan keluar dari browser yang tidak dikenal.',
+        'Matikan unduhan otomatis file mencurigakan pada grup atau chat pelanggan baru.'
+      ]
     },
     {
       id: 'm2',
       format: 'Video',
       category: 'Anti-Phishing',
+      classId: 'cls-1',
       title: 'Cara Mengenali Link Palsu & Modus File .APK Kurir Paket',
       meta: '08:45 Menit • Video Tutorial',
-      duration: '08:45'
+      pages: null,
+      embedLabel: 'YouTube Unlisted • STEI ITB',
+      duration: '08:45',
+      summary: 'Simulasi visual modus penipuan berkedok resi paket (.APK), undangan pernikahan digital, serta cara cepat memeriksa keaslian domain marketplace dan ekspedisi sebelum diklik.',
+      keyPoints: [
+        'Resi resmi ekspedisi tidak pernah dikirim dalam format file .APK atau aplikasi Android.',
+        'Periksa ejaan alamat situs (typosquatting) sebelum memasukkan password atau kode OTP.',
+        'Jika terlanjur mengunduh file .APK, jangan klik Install—segera hapus file dan aktifkan Google Play Protect.'
+      ]
     },
     {
       id: 'm3',
       format: 'PDF',
       category: 'Transaksi & POS',
+      classId: 'cls-2',
       title: 'Panduan Aman Pembayaran QRIS & Perlindungan Data Pelanggan',
       meta: '15 Halaman PDF • Panduan Praktis',
-      duration: null
+      pages: '15 Halaman',
+      embedLabel: 'Cloud Storage PDF • 1.8 MB',
+      duration: null,
+      summary: 'SOP kasir harian untuk memverifikasi mutasi QRIS secara real-time, mencegah penempelan stiker QRIS palsu di meja kasir, dan menjaga kerahasiaan data kontak pelanggan.',
+      keyPoints: [
+        'Selalu cek notifikasi suara/mutasi aplikasi merchant resmi, jangan hanya percaya screenshot bukti bayar.',
+        'Periksa stiker QRIS fisik setiap pagi sebelum toko buka dan pastikan nama merchant sesuai.',
+        'Batasi akses ekspor daftar nomor pelanggan hanya untuk pemilik usaha.'
+      ]
     },
     {
       id: 'm4',
       format: 'Video',
       category: 'Keamanan Akun',
+      classId: 'cls-1',
       title: 'Langkah Cepat Aktivasi 2FA di Marketplace & Email Usaha',
       meta: '06:20 Menit • Video Tutorial',
-      duration: '06:20'
+      pages: null,
+      embedLabel: 'YouTube Unlisted • STEI ITB',
+      duration: '06:20',
+      summary: 'Panduan praktik langsung memasang Authenticator App dan kode cadangan (backup codes) pada akun Gmail usaha, Tokopedia/Shopee Seller, serta Instagram toko.',
+      keyPoints: [
+        'Gunakan aplikasi Authenticator (Google/Microsoft Authenticator) agar lebih tahan terhadap pembajakan SIM.',
+        'Simpan kode pemulihan cadangan secara offline di tempat aman milik pemilik.',
+        'Jangan pernah meneruskan kode 6 digit kepada siapa pun termasuk yang mengaku CS platform.'
+      ]
     },
     {
       id: 'm5',
       format: 'PDF',
       category: 'Anti-Phishing',
+      classId: 'cls-2',
       title: 'Template SOP Respon Cepat Saat Admin Toko Terlanjur Klik Phishing',
       meta: '8 Halaman PDF • Siap Cetak',
-      duration: null
+      pages: '8 Halaman',
+      embedLabel: 'Cloud Storage PDF • 920 KB',
+      duration: null,
+      summary: 'Lembar aksi darurat 15 menit pertama ketika staf toko terlanjur membuka tautan phishing atau mengizinkan akses perangkat asing.',
+      keyPoints: [
+        'Putuskan koneksi internet (Mode Pesawat) sementara jika file .APK terlanjur terpasang.',
+        'Segera ganti password email utama dan akun marketplace dari perangkat lain yang bersih.',
+        'Hubungi bank terkait jika nomor ponsel terhubung ke layanan keuangan.'
+      ]
     },
     {
       id: 'm6',
       format: 'Video',
       category: 'Transaksi & POS',
+      classId: 'cls-2',
       title: 'Cara Backup Harian Data Kasir & Daftar Pelanggan ke Cloud',
       meta: '10:15 Menit • Video Tutorial',
-      duration: '10:15'
+      pages: null,
+      embedLabel: 'YouTube Unlisted • STEI ITB',
+      duration: '10:15',
+      summary: 'Tutorial mengatur pencadangan otomatis 3-2-1 untuk laporan transaksi harian dan database stok toko agar bisnis tetap berjalan meski laptop kasir rusak.',
+      keyPoints: [
+        'Terapkan aturan 3-2-1: 3 salinan data, 2 media berbeda, 1 tersimpan di Cloud (Google Drive).',
+        'Jadwalkan backup otomatis setiap tutup toko pukul 21.00 WIB.',
+        'Uji coba pemulihan file backup sebulan sekali untuk memastikan file tidak rusak.'
+      ]
     }
   ],
+
+  classes: [
+    {
+      id: 'cls-1',
+      title: 'Fundamental Keamanan Digital UMKM — Batch 1',
+      batch: 'Batch 1 — 2026',
+      status: 'Aktif',
+      mentor: 'Dr. Rina Wijaya, S.T., M.T.',
+      guardians: ['Raka Adi Pratama', 'Dinda Putri'],
+      enrolledIds: ['u1', 'u4'],
+      extraEnrolledCount: 46,
+      description: 'Kelas dasar bagi pelaku UMKM untuk mengamankan WhatsApp Business, akun marketplace, email toko, serta mengenali modus phishing dan file .APK berbahaya.',
+      chapters: [
+        {
+          id: 'ch-1',
+          title: 'Bab 1: Keamanan Akun Operasional & WhatsApp Business',
+          modules: [
+            { id: 'm1', type: 'PDF', title: 'Checklist Mengamankan WhatsApp Business & Akun Toko Online', meta: '12 Halaman PDF • Wajib Dibaca' },
+            { id: 'm4', type: 'Video', title: 'Langkah Cepat Aktivasi 2FA di Marketplace & Email Usaha', meta: '06:20 Menit • Video Tutorial' },
+            { id: 'q1', type: 'Kuis', quizId: 'q1', title: 'Kuis Modul 1: Keamanan Akun & 2FA', meta: '4 Soal Pilihan Ganda • KKM 75' }
+          ]
+        },
+        {
+          id: 'ch-2',
+          title: 'Bab 2: Deteksi Phishing & Penipuan Berkedok Kurir (.APK)',
+          modules: [
+            { id: 'm2', type: 'Video', title: 'Cara Mengenali Link Palsu & Modus File .APK Kurir Paket', meta: '08:45 Menit • Video Tutorial' },
+            { id: 'q2', type: 'Kuis', quizId: 'q2', title: 'Kuis Modul 2: Deteksi Phishing', meta: '5 Soal Pilihan Ganda • KKM 75' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'cls-2',
+      title: 'Anti-Phishing & Keamanan Transaksi QRIS',
+      batch: 'Batch 1 — 2026',
+      status: 'Aktif',
+      mentor: 'Dr. Rina Wijaya, S.T., M.T.',
+      guardians: ['Raka Adi Pratama'],
+      enrolledIds: ['u1'],
+      extraEnrolledCount: 34,
+      description: 'Pendampingan praktik kasir aman: verifikasi mutasi pembayaran QRIS, pencegahan rekayasa sosial saat toko ramai, serta SOP respon cepat insiden dan backup harian.',
+      chapters: [
+        {
+          id: 'ch-3',
+          title: 'Bab 1: SOP Kasir QRIS & Respon Cepat Insiden Phishing',
+          modules: [
+            { id: 'm3', type: 'PDF', title: 'Panduan Aman Pembayaran QRIS & Perlindungan Data Pelanggan', meta: '15 Halaman PDF • Panduan Praktis' },
+            { id: 'm5', type: 'PDF', title: 'Template SOP Respon Cepat Saat Admin Toko Terlanjur Klik Phishing', meta: '8 Halaman PDF • Siap Cetak' },
+            { id: 'm6', type: 'Video', title: 'Cara Backup Harian Data Kasir & Daftar Pelanggan ke Cloud', meta: '10:15 Menit • Video Tutorial' },
+            { id: 'q3', type: 'Kuis', quizId: 'q3', title: 'Assessment Akhir: Transaksi QRIS & Backup Data', meta: '4 Soal Pilihan Ganda • KKM 75' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'cls-3',
+      title: 'Keamanan Media Sosial & Audit Perangkat Toko — Batch 2',
+      batch: 'Batch 2 — 2026',
+      status: 'Draft',
+      mentor: 'Dr. Rina Wijaya, S.T., M.T.',
+      guardians: ['Dinda Putri'],
+      enrolledIds: [],
+      extraEnrolledCount: 0,
+      description: 'Program persiapan gelombang kedua yang berfokus pada proteksi Instagram/TikTok Shop dari Account Takeover serta manajemen hak akses admin media sosial.',
+      chapters: [
+        {
+          id: 'ch-4',
+          title: 'Bab 1: Pengamanan Akun Media Sosial Bisnis (Segera Dibuka)',
+          modules: [
+            { id: 'm4', type: 'Video', title: 'Langkah Cepat Aktivasi 2FA di Marketplace & Email Usaha', meta: '06:20 Menit • Video Tutorial' },
+            { id: 'm1', type: 'PDF', title: 'Checklist Mengamankan WhatsApp Business & Akun Toko Online', meta: '12 Halaman PDF • Referensi Awal' }
+          ]
+        }
+      ]
+    }
+  ],
+
+  quizzes: {
+    q1: {
+      id: 'q1',
+      classId: 'cls-1',
+      title: 'Kuis Modul 1: Keamanan Akun & 2FA',
+      passingScore: 75,
+      questions: [
+        {
+          id: 'q1-1',
+          prompt: 'Mengapa WhatsApp Business toko sebaiknya memakai nomor berbeda dari nomor pribadi pemilik?',
+          options: [
+            'Agar kuota internet toko lebih hemat setiap bulan',
+            'Memisahkan risiko operasional kasir dari nomor yang terhubung ke m-banking pemilik',
+            'Supaya aplikasi WhatsApp bisa mengirim pesan promosi massal tanpa batas',
+            'Karena WhatsApp Business mewajibkan dua kartu SIM di satu ponsel'
+          ],
+          answerIndex: 1,
+          explanation: 'Pemisahan nomor operasional toko dan nomor pribadi mencegah pembajakan WhatsApp kasir berdampak langsung ke akses perbankan pemilik.'
+        },
+        {
+          id: 'q1-2',
+          prompt: 'Metode Autentikasi Dua Faktor (2FA) mana yang paling disarankan untuk email & marketplace toko?',
+          options: [
+            'Menggunakan tanggal lahir pemilik sebagai PIN cadangan',
+            'Menggunakan aplikasi Authenticator (Google/Microsoft Authenticator)',
+            'Menyimpan password di catatan WhatsApp grup staf',
+            'Memakai password yang sama di semua akun agar mudah diingat'
+          ],
+          answerIndex: 1,
+          explanation: 'Aplikasi Authenticator menghasilkan kode lokal di perangkat sehingga jauh lebih aman dibanding SMS OTP yang rawan penyadapan atau SIM swap.'
+        },
+        {
+          id: 'q1-3',
+          prompt: 'Apa yang harus dilakukan jika melihat perangkat tidak dikenal di menu "Perangkat Tertaut" WhatsApp Web?',
+          options: [
+            'Biarkan saja selama tidak ada chat yang hilang',
+            'Segera klik Keluar (Log Out) pada perangkat tersebut dan periksa PIN 2FA',
+            'Hapus aplikasi WhatsApp dari ponsel utama',
+            'Matikan Wi-Fi toko selama 10 menit'
+          ],
+          answerIndex: 1,
+          explanation: 'Memutus sesi tertaut yang tidak dikenal langsung menghentikan akses pihak asing terhadap pesan toko.'
+        },
+        {
+          id: 'q1-4',
+          prompt: 'Siapa saja pihak yang boleh mengetahui kode OTP 6 digit akun toko?',
+          options: [
+            'Customer Service resmi platform yang menghubungi lewat DM',
+            'Kurir ekspedisi untuk konfirmasi paket COD',
+            'Tidak seorang pun—kode OTP bersifat rahasia mutlak',
+            'Semua admin shift pagi dan malam melalui grup chat'
+          ],
+          answerIndex: 2,
+          explanation: 'Pihak resmi platform maupun ekspedisi tidak pernah meminta kode OTP. OTP hanya untuk login pemilik akun.'
+        }
+      ]
+    },
+    q2: {
+      id: 'q2',
+      classId: 'cls-1',
+      title: 'Kuis Modul 2: Deteksi Phishing',
+      passingScore: 75,
+      questions: [
+        {
+          id: 'q2-1',
+          prompt: 'Nomor tak dikenal mengirim file bernama "Resi_Paket.apk" lewat WhatsApp toko. Tindakan paling aman adalah:',
+          options: [
+            'Install file tersebut sebentar untuk melihat foto resinya',
+            'Jangan klik atau install; langsung hapus pesan dan blokir nomor pengirim',
+            'Teruskan file ke grup WhatsApp karyawan untuk dicek bersama',
+            'Ubah nama file dari .apk menjadi .pdf lalu buka'
+          ],
+          answerIndex: 1,
+          explanation: 'File .APK adalah aplikasi Android berbahaya yang sering mencuri SMS/OTP m-banking. Resi resmi selalu berbentuk teks nomor resi atau halaman web resmi.'
+        },
+        {
+          id: 'q2-2',
+          prompt: 'Manakah ciri khas alamat tautan (URL) phishing yang sering menyamar sebagai situs marketplace?',
+          options: [
+            'Menggunakan HTTPS dengan domain resmi ejaan tepat',
+            'Menggunakan ejaan domain mirip tetapi ada huruf/angka tambahan (misal sh0pee-verifikasi.xyz)',
+            'Dibuka langsung dari aplikasi resmi marketplace di ponsel',
+            'Memiliki panduan bantuan pelanggan di halaman utama'
+          ],
+          answerIndex: 1,
+          explanation: 'Penyerang sering memakai teknik typosquatting (mengganti huruf o dengan 0 atau menambah kata seperti -verifikasi.xyz).'
+        },
+        {
+          id: 'q2-3',
+          prompt: 'Akun Instagram mengaku tim verifikasi centang biru mengirim DM berisi link login dan meminta kode SMS. Ini merupakan:',
+          options: [
+            'Prosedur resmi audit akun bisnis tahunan',
+            'Modus penipuan pengambilalihan akun (Account Takeover / Phishing)',
+            'Pembaruan sistem keamanan otomatis dari Meta',
+            'Promo iklan gratis untuk UMKM'
+          ],
+          answerIndex: 1,
+          explanation: 'Platform media sosial tidak pernah meminta kredensial atau kode verifikasi melalui pesan DM.'
+        },
+        {
+          id: 'q2-4',
+          prompt: 'Jika staf kasir terlanjur mengunduh file .APK mencurigakan tetapi BELUM menekan tombol Install, langkah yang tepat adalah:',
+          options: [
+            'Reset pabrik ponsel kasir saat itu juga',
+            'Hapus file .APK dari folder Downloads/File Manager dan edukasi staf',
+            'Buka file tersebut untuk memastikan isinya kosong',
+            'Biarkan di folder Downloads selama tidak dibuka ulang'
+          ],
+          answerIndex: 1,
+          explanation: 'Selama belum di-install, aplikasi belum berjalan. Hapus segera file dari folder Downloads agar tidak terklik tidak sengaja.'
+        },
+        {
+          id: 'q2-5',
+          prompt: 'Kebiasaan mana yang paling efektif mencegah staf toko tertipu phishing saat jam ramai?',
+          options: [
+            'Memasang poster SOP "Cek Domain & Tolak File .APK" di dekat meja kasir',
+            'Menggunakan satu password yang sama agar staf cepat login',
+            'Menonaktifkan semua notifikasi keamanan email',
+            'Membagikan screenshot kode OTP ke grup kasir'
+          ],
+          answerIndex: 0,
+          explanation: 'SOP visual yang jelas di area kasir membantu staf mengambil keputusan cepat dan konsisten saat melayani banyak pelanggan.'
+        }
+      ]
+    },
+    q3: {
+      id: 'q3',
+      classId: 'cls-2',
+      title: 'Assessment Akhir: Transaksi QRIS & Backup Data',
+      passingScore: 75,
+      questions: [
+        {
+          id: 'q3-1',
+          prompt: 'Pembeli menunjukkan screenshot pembayaran QRIS "Berhasil", tetapi notifikasi merchant belum berbunyi. Apa SOP kasir yang benar?',
+          options: [
+            'Langsung serahkan barang karena pembeli terlihat terburu-buru',
+            'Cek riwayat mutasi real-time di aplikasi/dashboard merchant resmi sebelum menyerahkan barang',
+            'Minta pembeli mengirim ulang screenshot yang sama',
+            'Foto KTP pembeli sebagai pengganti mutasi masuk'
+          ],
+          answerIndex: 1,
+          explanation: 'Screenshot sangat mudah direkayasa. Verifikasi wajib dilakukan lewat mutasi masuk pada aplikasi merchant resmi.'
+        },
+        {
+          id: 'q3-2',
+          prompt: 'Mengapa kasir perlu memeriksa stiker QRIS fisik di meja pembayaran setiap pagi?',
+          options: [
+            'Mencegah penipuan penimpaan stiker QRIS palsu milik penipu',
+            'Memastikan warna stiker tidak pudar terkena sinar matahari',
+            'Agar kamera pembeli lebih cepat memindai barcode',
+            'Mengikuti syarat promosi diskon mingguan'
+          ],
+          answerIndex: 0,
+          explanation: 'Modus penipuan QRIS fisik dilakukan dengan menempelkan stiker QR rekening pelaku di atas QRIS asli milik toko.'
+        },
+        {
+          id: 'q3-3',
+          prompt: 'Apa arti prinsip pencadangan data 3-2-1 untuk toko UMKM?',
+          options: [
+            'Backup 3 kali sehari selama 2 menit di 1 flashdisk',
+            '3 salinan data, pada 2 jenis media berbeda, dengan 1 salinan tersimpan di luar lokasi/Cloud',
+            '3 folder di laptop yang sama untuk 2 kasir dan 1 pemilik',
+            'Menghapus data lama setiap 3 bulan sekali'
+          ],
+          answerIndex: 1,
+          explanation: 'Aturan 3-2-1 memastikan data transaksi tetap aman meski perangkat kasir rusak, hilang, atau terkena ransomware.'
+        },
+        {
+          id: 'q3-4',
+          prompt: 'Apa tindakan pertama jika file .APK berbahaya terlanjur ter-install dan menjalankan aktivitas mencurigakan di HP toko?',
+          options: [
+            'Aktifkan Mode Pesawat / putuskan internet sementara lalu amankan akun dari perangkat lain yang bersih',
+            'Restart ponsel berulang kali sampai normal',
+            'Kirim pesan broadcast ke seluruh pelanggan',
+            'Tunggu sampai baterai ponsel habis sendiri'
+          ],
+          answerIndex: 0,
+          explanation: 'Memutus koneksi internet menghentikan komunikasi malware dengan server pelaku sambil pemilik mengganti password dari perangkat aman.'
+        }
+      ]
+    }
+  },
+
+  studentLogs: {
+    u1: [
+      { time: 'Hari ini, 10:15', type: 'Video', title: 'Cara Mengenali Link Palsu & Modus File .APK Kurir Paket', status: 'Selesai Ditonton' },
+      { time: 'Kemarin, 15:40', type: 'Kuis', title: 'Kuis Modul 1: Keamanan Akun & 2FA', status: 'Lulus • Skor 90/100' },
+      { time: '2 hari lalu, 11:05', type: 'PDF', title: 'Checklist Mengamankan WhatsApp Business & Akun Toko Online', status: 'Diunduh & Selesai' }
+    ],
+    u4: [
+      { time: 'Hari ini, 09:20', type: 'Kuis', title: 'Kuis Modul 2: Deteksi Phishing', status: 'Lulus • Skor 95/100' },
+      { time: 'Kemarin, 14:10', type: 'Kuis', title: 'Kuis Modul 1: Keamanan Akun & 2FA', status: 'Lulus • Skor 95/100' },
+      { time: '3 hari lalu, 16:00', type: 'PDF', title: 'Panduan Aman Pembayaran QRIS & Perlindungan Data Pelanggan', status: 'Diunduh & Selesai' }
+    ],
+    u6: [
+      { time: '3 hari lalu, 13:45', type: 'Kuis', title: 'Kuis Modul 1: Keamanan Akun & 2FA', status: 'Perlu Pendampingan • Skor 70/100' },
+      { time: '4 hari lalu, 10:00', type: 'PDF', title: 'Checklist Mengamankan WhatsApp Business & Akun Toko Online', status: 'Dibuka' }
+    ]
+  },
 
   forum: [
     {
@@ -333,7 +666,7 @@ window.ICC_DATA = {
       time: '5 menit lalu',
       text: 'Raka (Cyber Guardian ITB) membalas thread: "Pelanggan kirim file Resi_Paket.apk ke WA toko, apakah aman dibuka?"',
       actionLabel: 'Lihat Balasan di Forum →',
-      actionHref: 'index.html#forum',
+      actionHref: 'forum-detail.html?id=f1',
       unread: true
     },
     {
@@ -344,7 +677,7 @@ window.ICC_DATA = {
       time: '1 jam lalu',
       text: 'Mentor menambahkan Kuis Modul 2: Deteksi Phishing pada Kelas Fundamental Keamanan Digital UMKM.',
       actionLabel: 'Kerjakan Kuis Sekarang →',
-      actionHref: 'index.html#kelas',
+      actionHref: 'kuis.html?classId=cls-1&quizId=q2',
       unread: true
     },
     {
@@ -376,18 +709,19 @@ window.ICC_DATA = {
       tag: 'Sistem • Admin',
       time: 'Kemarin, 09:10',
       text: 'Akun Anda telah diaktifkan dan didaftarkan ke Kelas Fundamental Keamanan Digital UMKM Batch 1.',
-      actionLabel: 'Buka Profil Saya →',
-      actionHref: 'profil.html',
+      actionLabel: 'Masuk ke Ruang Kelas →',
+      actionHref: 'kelas-detail.html?id=cls-1',
       unread: false
     }
   ],
 
   accounts: [
-    { id: 'u1', initials: 'BS', name: 'Budi Santoso', email: 'budi.umkm@contoh.id', unit: 'Toko Batik Nusantara', role: 'umkm', status: 'Aktif' },
-    { id: 'u2', initials: 'DR', name: 'Dr. Rina Wijaya', email: 'rina.mentor@stei.itb.ac.id', unit: 'STEI ITB', role: 'mentor', status: 'Aktif' },
-    { id: 'u3', initials: 'RA', name: 'Raka Adi Pratama', email: 'raka.guardian@mahasiswa.itb.ac.id', unit: 'Mahasiswa STEI ITB', role: 'guardian', status: 'Aktif' },
-    { id: 'u4', initials: 'SR', name: 'Siti Rahmawati', email: 'siti.kopi@umkm.id', unit: 'Kedai Kopi Lestari', role: 'umkm', status: 'Menunggu Aktivasi' },
-    { id: 'u5', initials: 'NS', name: 'Nadia Salsabila', email: 'nadia.redaksi@cyberclinic.itb.ac.id', unit: 'Tim Redaksi STEI ITB', role: 'creator', status: 'Aktif' }
+    { id: 'u1', initials: 'BS', name: 'Budi Santoso', phone: '0812-3456-7890', email: 'budi.umkm@contoh.id', unit: 'Toko Batik Nusantara', role: 'umkm', status: 'Aktif' },
+    { id: 'u2', initials: 'DR', name: 'Dr. Rina Wijaya', phone: '0811-2233-4455', email: 'rina.mentor@stei.itb.ac.id', unit: 'STEI ITB', role: 'mentor', status: 'Aktif' },
+    { id: 'u3', initials: 'RA', name: 'Raka Adi Pratama', phone: '0813-9876-5432', email: 'raka.guardian@mahasiswa.itb.ac.id', unit: 'Mahasiswa STEI ITB', role: 'guardian', status: 'Aktif' },
+    { id: 'u4', initials: 'SR', name: 'Siti Rahmawati', phone: '0815-7788-9900', email: 'siti.kopi@umkm.id', unit: 'Kedai Kopi Lestari', role: 'umkm', status: 'Menunggu Aktivasi' },
+    { id: 'u5', initials: 'NS', name: 'Nadia Salsabila', phone: '0815-4433-2211', email: 'nadia.redaksi@cyberclinic.itb.ac.id', unit: 'Tim Redaksi STEI ITB', role: 'creator', status: 'Aktif' },
+    { id: 'u6', initials: 'AK', name: 'Andi Kurniawan', phone: '0819-3344-5566', email: 'andi.bengkel@umkm.id', unit: 'Bengkel Maju Jaya', role: 'umkm', status: 'Aktif' }
   ],
 
   forumThreads: [
@@ -544,5 +878,65 @@ window.ICC_DATA = {
       lastReply: 'Dr. Rina Wijaya (Mentor) • 2 hari lalu',
       replies: []
     }
-  ]
+  ],
+
+  defaultMasterData: {
+    forumCategories: [
+      { id: 'fc1', name: 'Keamanan WhatsApp', active: true, adminOnly: false },
+      { id: 'fc2', name: 'Media Sosial', active: true, adminOnly: false },
+      { id: 'fc3', name: 'Transaksi & QRIS', active: true, adminOnly: false },
+      { id: 'fc4', name: 'Perangkat Kasir', active: true, adminOnly: false },
+      { id: 'fc5', name: 'Phishing & Penipuan', active: true, adminOnly: false },
+      { id: 'fc6', name: 'Pengumuman', active: true, adminOnly: true }
+    ],
+    forumPrefixes: [
+      { id: 'fp1', name: 'Tanya', active: true, adminOnly: false },
+      { id: 'fp2', name: 'Diskusi', active: true, adminOnly: false },
+      { id: 'fp3', name: 'Share', active: true, adminOnly: false },
+      { id: 'fp4', name: 'Info', active: true, adminOnly: true }
+    ],
+    articleCategories: [
+      { id: 'ac1', name: 'Tips Keamanan', active: true },
+      { id: 'ac2', name: 'Berita Program', active: true },
+      { id: 'ac3', name: 'Pengumuman', active: true }
+    ],
+    materiTopics: [
+      { id: 'mt1', name: 'Keamanan Akun', active: true },
+      { id: 'mt2', name: 'Anti-Phishing', active: true },
+      { id: 'mt3', name: 'Transaksi & POS', active: true }
+    ],
+    batches: [
+      { id: 'b1', name: 'Batch 1 — 2026', period: 'Nov 2026 – Jan 2027', status: 'Aktif' },
+      { id: 'b2', name: 'Batch 2 — 2026', period: 'Feb 2027 – Apr 2027', status: 'Draft' }
+    ],
+    heroSlides: [
+      {
+        id: 'hs1',
+        image: 'assets/hero-slide-1.jpg',
+        caption: 'Workshop Fundamental Keamanan Siber UMKM Batch 1 — STEI ITB Bandung',
+        date: 'Nov 2026',
+        active: true
+      },
+      {
+        id: 'hs2',
+        image: 'assets/hero-slide-2.jpg',
+        caption: 'Sesi Klinik & Pendampingan Langsung Bersama Cyber Guardian Mahasiswa ITB',
+        date: 'Nov 2026',
+        active: true
+      },
+      {
+        id: 'hs3',
+        image: 'assets/hero-slide-3.jpg',
+        caption: 'Kolaborasi STEI Institut Teknologi Bandung × The Asia Foundation untuk UMKM Indonesia',
+        date: '2026',
+        active: true
+      }
+    ],
+    systemSettings: {
+      privacyBanner: 'Demi keamanan usaha Anda, jangan cantumkan kode OTP, password, atau nomor rekening di forum publik.',
+      coordinatorContact: 'admin@cyberclinic.itb.ac.id • Koordinator Program: 022-2500935',
+      smtpSender: 'ITB Cyber Clinic Official (+62 811-2000-001)',
+      guestForumPreview: true
+    }
+  }
 };

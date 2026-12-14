@@ -26,22 +26,22 @@
     <form class="auth-card" id="aktivasi-form">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <span class="eyebrow-badge">Aktivasi Akun Baru</span>
-        <span class="role-badge role-badge--umkm">Role: UMKM</span>
+        <span class="role-badge role-badge--umkm" id="aktivasi-role-badge">Role: UMKM</span>
       </div>
 
       <div>
         <h1 style="font-size:1.4rem;">Atur Password Pertama Anda</h1>
         <p class="text-secondary" style="font-size:0.86rem;margin-top:6px;">
-          Admin ITB Cyber Clinic telah membuatkan akun untuk <strong>budi.umkm@contoh.id</strong>. Buat password pribadi untuk mulai menggunakan platform.
+          Admin ITB Cyber Clinic telah membuatkan akun untuk nomor HP <strong id="aktivasi-phone-text">0812-3456-7890</strong>. Buat password pribadi untuk mulai menggunakan platform.
         </p>
       </div>
 
       <div class="form-group">
         <div class="form-label-row">
-          <label class="form-label" for="aktivasi-email">Email Terdaftar</label>
+          <label class="form-label" for="aktivasi-phone">Nomor HP Terdaftar</label>
           <span class="form-tag">Dikelola Admin</span>
         </div>
-        <input type="email" id="aktivasi-email" class="form-input" value="budi.umkm@contoh.id" readonly>
+        <input type="tel" id="aktivasi-phone" class="form-input" value="0812-3456-7890" readonly>
       </div>
 
       <div class="form-group">

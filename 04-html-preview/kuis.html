@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis &amp; Assessment Otomatis — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="kuis" data-nav="kelas">
+  <div id="icc-navbar"></div>
+
+  <main class="section" style="padding-top:28px;">
+    <div class="container">
+      <div class="breadcrumb" id="qz-bc" style="margin-bottom:14px;"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px;">
+        <div>
+          <span class="eyebrow-badge">Assessment Skor Otomatis</span>
+          <h1 id="qz-title" style="font-size:var(--text-2xl);margin-top:8px;">Kuis Keamanan Siber</h1>
+          <p id="qz-meta" class="text-muted" style="font-size:var(--text-sm);margin-top:4px;"></p>
+        </div>
+        <div id="qz-mode-bar" class="is-hidden" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
+
+      <div id="qz-main-mount"></div>
+    </div>
+  </main>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>

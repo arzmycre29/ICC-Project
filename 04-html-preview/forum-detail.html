@@ -48,6 +48,67 @@
     </div>
   </div>
 
+  <!-- Modal Laporkan Thread / Komentar -->
+  <div class="modal-backdrop" id="modal-report-forum" role="dialog" aria-modal="true" aria-labelledby="rep-title">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--amber" style="margin-bottom:6px;">LAPORKAN KONTEN FORUM</span>
+          <h2 id="rep-title" style="font-size:var(--text-lg);">Laporkan Thread / Komentar?</h2>
+          <p class="text-secondary" style="font-size:var(--text-sm);margin-top:2px;">Laporan akan masuk ke antrean Moderasi Super Admin untuk segera ditinjau.</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-report-forum" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-report-forum" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group">
+          <label class="form-label" for="rep-reason">Alasan Pelaporan</label>
+          <select id="rep-reason" class="form-input">
+            <option>Mengandung OTP / Data Sensitif</option>
+            <option>Link Phishing / Penipuan</option>
+            <option>Spam / Promosi</option>
+            <option>Melanggar Etika Forum</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rep-note">Catatan Tambahan (Opsional)</label>
+          <textarea id="rep-note" class="form-input" rows="3" placeholder="Jelaskan bagian yang perlu ditinjau Admin..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--outline btn--sm" id="cancel-report-forum">Batal</button>
+          <button type="submit" class="btn btn--navy btn--sm">Kirim Laporan ke Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Hapus Moderasi Admin -->
+  <div class="modal-backdrop" id="modal-delete-forum" role="dialog" aria-modal="true" aria-labelledby="del-title">
+    <div class="modal-box" style="max-width:460px;border-color:var(--color-red-border);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge" style="background:var(--color-red-soft);color:var(--color-red-text);margin-bottom:6px;">KONFIRMASI MODERASI ADMIN</span>
+          <h2 id="del-title" style="font-size:var(--text-lg);">Hapus Thread / Komentar Ini?</h2>
+          <p class="text-secondary" style="font-size:var(--text-sm);margin-top:2px;">Tindakan ini permanen. Pilih alasan moderasi agar tercatat di log keamanan forum.</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-delete-forum" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-delete-forum" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group">
+          <label class="form-label" for="del-reason">Alasan Moderasi</label>
+          <select id="del-reason" class="form-input">
+            <option>Mengandung OTP / Data Sensitif</option>
+            <option>Spam / Promosi</option>
+            <option>Melanggar Etika Forum</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--outline btn--sm" id="cancel-delete-forum">Batal</button>
+          <button type="submit" class="btn btn--danger-soft btn--sm">Ya, Hapus Permanen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="icc-footer"></div>
 
   <script src="js/data.js"></script>

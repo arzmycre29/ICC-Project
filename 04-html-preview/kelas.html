@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Kelas &amp; Assessment — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="kelas" data-nav="kelas">
+  <div id="icc-navbar"></div>
+
+  <main>
+    <section class="page-hero-band">
+      <div class="container">
+        <div class="page-hero-band__head">
+          <div>
+            <span class="eyebrow-badge">Manajemen Kelas &amp; Assessment</span>
+            <h1 class="page-hero-band__title">Program Kelas Terstruktur Bersama Mentor &amp; Cyber Guardian</h1>
+            <p class="page-hero-band__sub">
+              Setiap kelas memadukan modul Dokumen PDF, Video Tutorial, serta Kuis Otomatis untuk memantau progres kesiapan siber usaha UMKM Anda.
+            </p>
+          </div>
+          <div id="kelas-hero-actions"></div>
+        </div>
+
+        <div class="kelas-stats-grid" id="kelas-stats-mount"></div>
+      </div>
+    </section>
+
+    <section class="section section--white" style="padding-top:32px;">
+      <div class="container">
+        <div class="forum-search-row" style="margin-bottom:16px;">
+          <input type="search" id="kelas-search-input" class="form-input" placeholder="Cari nama kelas atau topik pelatihan..." style="flex:1;">
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-bar__group" role="group" aria-label="Filter Status Kelas">
+            <button type="button" class="filter-pill is-active" data-kstatus="Semua">Semua Kelas</button>
+            <button type="button" class="filter-pill" data-kstatus="Aktif">Sedang Berjalan</button>
+            <button type="button" class="filter-pill" data-kstatus="Selesai">Selesai (100%)</button>
+            <button type="button" class="filter-pill" data-kstatus="Draft">Segera Dibuka</button>
+          </div>
+          <span class="filter-bar__sep" aria-hidden="true"></span>
+          <div class="filter-bar__group" id="kelas-batch-chips" role="group" aria-label="Filter Batch Program"></div>
+        </div>
+
+        <div class="kelas-catalog-grid" id="kelas-catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>

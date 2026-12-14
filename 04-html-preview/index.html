@@ -16,62 +16,74 @@
   <div id="icc-navbar"></div>
 
   <main>
-    <!-- HERO SECTION (Opsi B — Enhanced Proper) -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero__grid">
-          <div>
-            <span class="eyebrow-badge eyebrow-badge--solid">STEI ITB × The Asia Foundation</span>
-            <h1 class="hero__title">ITB CYBER CLINIC</h1>
-            <p class="hero__subtitle">
+    <!-- HERO SECTION (Full-Width Documentation Photo Carousel + Title Overlay) -->
+    <section class="hero hero--carousel">
+      <div class="hero-carousel" id="hero-carousel" aria-label="Dokumentasi Kegiatan ITB Cyber Clinic">
+        <div class="hero-carousel__slides" id="hero-carousel-slides"></div>
+        <div class="hero-carousel__scrim" aria-hidden="true"></div>
+
+        <div class="container hero-carousel__content">
+          <div class="hero-carousel__copy">
+            <span class="eyebrow-badge hero-carousel__badge">STEI ITB × The Asia Foundation</span>
+            <h1 class="hero__title hero__title--light">ITB CYBER CLINIC</h1>
+            <p class="hero__subtitle hero__subtitle--light">
               Pusat Pembelajaran, Konsultasi, &amp; Assessment Keamanan Siber untuk UMKM Indonesia
             </p>
-
-            <form class="hero-search" id="hero-search-form" role="search">
-              <img src="assets/icons/Search.svg" alt="" class="hero-search__icon">
-              <input
-                type="search"
-                id="hero-search-input"
-                class="hero-search__input"
-                placeholder="Cari materi pelatihan, artikel, atau topik forum..."
-                aria-label="Cari materi pelatihan, artikel, atau topik forum"
-              >
-              <button type="submit" class="btn btn--ocean btn--sm">Cari</button>
-            </form>
-
-            <div class="hero-topics">
-              <span class="hero-topics__label">Topik Populer:</span>
-              <div class="hero-topics__grid">
-                <button type="button" class="topic-chip" data-quick-topic="Phishing">Anti-Phishing</button>
-                <button type="button" class="topic-chip" data-quick-topic="WhatsApp">Keamanan WhatsApp</button>
-                <button type="button" class="topic-chip" data-quick-topic="2FA">Password &amp; 2FA</button>
-                <button type="button" class="topic-chip" data-quick-topic="QRIS">Transaksi Aman</button>
-              </div>
-            </div>
           </div>
+        </div>
 
-          <div class="hero__visual">
-            <img src="assets/Hero_Illustration.png" alt="Ilustrasi Pendampingan Keamanan Siber UMKM bersama Mentor dan Cyber Guardian STEI ITB">
+        <button type="button" class="hero-carousel__arrow hero-carousel__arrow--prev" id="hero-prev-btn" aria-label="Foto sebelumnya">‹</button>
+        <button type="button" class="hero-carousel__arrow hero-carousel__arrow--next" id="hero-next-btn" aria-label="Foto berikutnya">›</button>
+
+        <div class="container hero-carousel__bar">
+          <div class="hero-carousel__dots" id="hero-carousel-dots" role="tablist" aria-label="Pilih slide dokumentasi"></div>
+          <div class="hero-carousel__caption" id="hero-carousel-caption"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Floating Search & Quick Topics Panel -->
+        <div class="card hero-search-panel">
+          <form class="hero-search hero-search--wide" id="hero-search-form" role="search">
+            <img src="assets/icons/Search.svg" alt="" class="hero-search__icon">
+            <input
+              type="search"
+              id="hero-search-input"
+              class="hero-search__input"
+              placeholder="Cari materi pelatihan, artikel, atau topik forum..."
+              aria-label="Cari materi pelatihan, artikel, atau topik forum"
+            >
+            <button type="submit" class="btn btn--ocean btn--sm">Cari</button>
+          </form>
+
+          <div class="hero-topics hero-topics--panel">
+            <span class="hero-topics__label">Topik Populer:</span>
+            <div class="hero-topics__grid">
+              <button type="button" class="topic-chip" data-quick-topic="Phishing">Anti-Phishing</button>
+              <button type="button" class="topic-chip" data-quick-topic="WhatsApp">Keamanan WhatsApp</button>
+              <button type="button" class="topic-chip" data-quick-topic="2FA">Password &amp; 2FA</button>
+              <button type="button" class="topic-chip" data-quick-topic="QRIS">Transaksi Aman</button>
+            </div>
           </div>
         </div>
 
         <!-- 4 QUICK-ACCESS PILLAR CARDS -->
         <div class="pillars-grid">
-          <a href="#materi" class="card card--hover pillar-card">
+          <a href="materi.html" class="card card--hover pillar-card">
             <div class="pillar-card__head">
               <span class="pillar-card__icon"><img src="assets/icons/materi.svg" alt=""></span>
               <h2 class="pillar-card__title">MATERI PDF &amp; VIDEO</h2>
             </div>
             <p class="pillar-card__desc">Panduan praktis siap unduh &amp; video tutorial non-teknis.</p>
           </a>
-          <a href="#kelas" class="card card--hover pillar-card">
+          <a href="kelas.html" class="card card--hover pillar-card">
             <div class="pillar-card__head">
               <span class="pillar-card__icon"><img src="assets/icons/kelas.svg" alt=""></span>
               <h2 class="pillar-card__title">KELAS &amp; KUIS</h2>
             </div>
             <p class="pillar-card__desc">Belajar terstruktur per kelas + assessment skor otomatis.</p>
           </a>
-          <a href="#forum" class="card card--hover pillar-card">
+          <a href="forum.html" class="card card--hover pillar-card">
             <div class="pillar-card__head">
               <span class="pillar-card__icon"><img src="assets/icons/diskusi.svg" alt=""></span>
               <h2 class="pillar-card__title">FORUM DISKUSI</h2>
@@ -97,7 +109,7 @@
             <span class="eyebrow-badge">Pusat Materi Pembelajaran</span>
             <h2 class="section-title">Pelajari Panduan Praktis PDF &amp; Video</h2>
           </div>
-          <a href="login.html" class="btn btn--outline btn--sm">Lihat Semua Materi →</a>
+          <a href="materi.html" class="btn btn--outline btn--sm">Lihat Semua Materi →</a>
         </div>
 
         <div class="filter-bar">
@@ -134,7 +146,7 @@
               <li><span class="kelas-steps__num">2</span>Assessment / kuis sederhana dengan perhitungan skor otomatis</li>
               <li><span class="kelas-steps__num">3</span>Log aktivitas &amp; progres belajar terpantau oleh peserta dan mentor</li>
             </ul>
-            <a href="login.html" class="btn btn--navy">Jelajahi Program Kelas</a>
+            <a href="kelas.html" class="btn btn--navy">Jelajahi Program Kelas</a>
           </div>
 
           <div class="kelas-preview-card">
@@ -170,7 +182,7 @@
             <span class="eyebrow-badge">Forum Diskusi Terbuka</span>
             <h2 class="section-title">Tanya Jawab Aman &amp; Terstruktur Bersama Mentor</h2>
           </div>
-          <a href="login.html" class="btn btn--outline btn--sm">Buka Forum Diskusi →</a>
+          <a href="forum.html" class="btn btn--outline btn--sm">Buka Forum Diskusi →</a>
         </div>
 
         <div class="cards-grid-3" id="forum-grid"></div>

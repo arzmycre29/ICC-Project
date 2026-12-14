@@ -7,8 +7,8 @@
 (function () {
   const NAV_ITEMS = [
     { id: 'home', label: 'HOME', href: 'index.html' },
-    { id: 'materi', label: 'MATERI', href: 'index.html#materi' },
-    { id: 'kelas', label: 'KELAS', href: 'index.html#kelas' },
+    { id: 'materi', label: 'MATERI', href: 'materi.html' },
+    { id: 'kelas', label: 'KELAS', href: 'kelas.html' },
     { id: 'forum', label: 'FORUM', href: 'forum.html' },
     { id: 'artikel', label: 'ARTIKEL', href: 'artikel.html' }
   ];
@@ -18,6 +18,11 @@
     { id: 'login', label: 'Login', href: 'login.html' },
     { id: 'aktivasi', label: 'Aktivasi', href: 'aktivasi.html' },
     { id: 'lupa-password', label: 'Reset PW', href: 'lupa-password.html' },
+    { id: 'materi', label: 'Materi', href: 'materi.html' },
+    { id: 'materi-detail', label: 'Viewer Materi', href: 'materi-detail.html' },
+    { id: 'kelas', label: 'Kelas', href: 'kelas.html' },
+    { id: 'kelas-detail', label: 'Ruang Kelas', href: 'kelas-detail.html' },
+    { id: 'kuis', label: 'Kuis', href: 'kuis.html' },
     { id: 'forum', label: 'Forum', href: 'forum.html' },
     { id: 'forum-detail', label: 'Detail Forum', href: 'forum-detail.html' },
     { id: 'artikel', label: 'Artikel', href: 'artikel.html' },
@@ -74,6 +79,7 @@
             <div class="user-dropdown__divider"></div>
             <a href="profil.html" class="user-dropdown__item" role="menuitem">Profil &amp; Pengaturan Akun</a>
             <a href="profil.html?tab=${encodeURIComponent(role.primarySubTab || 'dasar')}" class="user-dropdown__item" role="menuitem">${role.primarySubLabel || 'Aktivitas Saya'}</a>
+            ${role.id === 'admin' ? '<a href="profil.html?tab=admin-master" class="user-dropdown__item" role="menuitem">Master Data &amp; Pengaturan</a>' : ''}
             <a href="notifikasi.html" class="user-dropdown__item" role="menuitem">Pusat Notifikasi ${unread > 0 ? `(${unread} Baru)` : ''}</a>
             <div class="user-dropdown__divider"></div>
             <button type="button" class="user-dropdown__item user-dropdown__item--danger" id="icc-desktop-logout" role="menuitem">↪ Keluar dari Akun (Logout)</button>
@@ -274,8 +280,8 @@
             <div>
               <h3 class="footer__heading">Platform</h3>
               <ul class="footer__links">
-                <li><a href="index.html#materi">Pusat Materi (PDF &amp; Video)</a></li>
-                <li><a href="index.html#kelas">Kelas &amp; Assessment</a></li>
+                <li><a href="materi.html">Pusat Materi (PDF &amp; Video)</a></li>
+                <li><a href="kelas.html">Kelas &amp; Assessment</a></li>
                 <li><a href="forum.html">Forum Diskusi Mentor</a></li>
                 <li><a href="artikel.html">Artikel &amp; Berita</a></li>
               </ul>
@@ -284,7 +290,7 @@
               <h3 class="footer__heading">Program &amp; Aktor</h3>
               <ul class="footer__links">
                 <li><a href="login.html">Pelaku UMKM</a></li>
-                <li><a href="index.html#kelas">Mentor &amp; Cyber Guardian</a></li>
+                <li><a href="kelas.html">Mentor &amp; Cyber Guardian</a></li>
                 <li><a href="artikel.html">Content Creator</a></li>
                 <li><a href="index.html">STEI ITB × The Asia Foundation</a></li>
               </ul>
@@ -293,7 +299,7 @@
               <h3 class="footer__heading">Bantuan &amp; Kebijakan</h3>
               <ul class="footer__links">
                 <li><a href="aktivasi.html">Panduan Akses &amp; Aktivasi Akun</a></li>
-                <li><a href="lupa-password.html">Reset Password (SMTP)</a></li>
+                <li><a href="lupa-password.html">Reset Password (WhatsApp)</a></li>
                 <li><a href="profil.html">Pengaturan Profil &amp; Notifikasi</a></li>
                 <li><a href="login.html">Hubungi Admin Klinik</a></li>
               </ul>

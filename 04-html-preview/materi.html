@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pusat Materi Pembelajaran — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="materi" data-nav="materi">
+  <div id="icc-navbar"></div>
+
+  <main>
+    <section class="page-hero-band">
+      <div class="container">
+        <div class="page-hero-band__head">
+          <div>
+            <span class="eyebrow-badge">Pusat Materi Pembelajaran</span>
+            <h1 class="page-hero-band__title">Katalog Panduan Praktis PDF &amp; Video UMKM</h1>
+            <p class="page-hero-band__sub">
+              Pelajari panduan keamanan WhatsApp, deteksi link phishing, transaksi QRIS, dan backup data usaha dengan bahasa sederhana non-teknis.
+            </p>
+          </div>
+          <button type="button" class="btn btn--ocean btn--sm is-hidden" id="btn-materi-add">+ Tambah Materi Baru</button>
+        </div>
+
+        <div id="materi-guest-banner" class="card" style="margin-top:18px;padding:14px 16px;background:var(--color-blue-soft);border-color:var(--color-blue-border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span style="font-size:var(--text-sm);color:var(--color-navy);"><strong>Mode Pengunjung (Guest):</strong> Anda dapat mencari &amp; melihat ringkasan materi. Masuk untuk mengunduh PDF dan menonton video penuh.</span>
+          <a href="login.html" class="btn btn--navy btn--sm">Masuk ke Platform →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" style="padding-top:32px;">
+      <div class="container">
+        <div class="forum-search-row" style="margin-bottom:16px;">
+          <input type="search" id="materi-search-input" class="form-input" placeholder="Cari judul materi, topik keamanan WhatsApp, QRIS, phishing..." style="flex:1;">
+          <span id="materi-result-count" class="text-muted" style="font-size:var(--text-sm);white-space:nowrap;"></span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-bar__group" role="group" aria-label="Filter Format Materi">
+            <button type="button" class="filter-pill is-active" data-mfmt="Semua">Semua Format</button>
+            <button type="button" class="filter-pill" data-mfmt="PDF">Dokumen PDF</button>
+            <button type="button" class="filter-pill" data-mfmt="Video">Video Belajar</button>
+          </div>
+          <span class="filter-bar__sep" aria-hidden="true"></span>
+          <div class="filter-bar__group" id="materi-topic-chips" role="group" aria-label="Filter Topik Materi"></div>
+        </div>
+
+        <div class="materi-catalog-grid" id="materi-catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal-add-materi-cat" role="dialog" aria-modal="true" aria-labelledby="modal-mcat-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--blue" style="margin-bottom:6px;">MENTOR / GUARDIAN / ADMIN</span>
+          <h2 id="modal-mcat-title" style="font-size:var(--text-lg);">Tambah Materi ke Pusat Pembelajaran</h2>
+        </div>
+        <button type="button" class="icon-btn" onclick="document.getElementById('modal-add-materi-cat').classList.remove('is-open')" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-add-materi-cat" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="new-mat-format">Format Materi</label>
+            <select id="new-mat-format" class="form-input">
+              <option value="PDF">Dokumen PDF</option>
+              <option value="Video">Video Belajar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="new-mat-topic">Topik Materi (Master Data)</label>
+            <select id="new-mat-topic" class="form-input"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-mat-title">Judul Materi</label>
+          <input type="text" id="new-mat-title" class="form-input" placeholder="Contoh: Checklist Keamanan Email Bisnis UMKM" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-mat-summary">Ringkasan Materi</label>
+          <textarea id="new-mat-summary" class="form-input" rows="3" placeholder="Jelaskan manfaat praktis materi ini untuk pelaku UMKM..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--outline" onclick="document.getElementById('modal-add-materi-cat').classList.remove('is-open')">Batal</button>
+          <button type="submit" class="btn btn--ocean">Simpan Materi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>

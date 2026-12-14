@@ -41,6 +41,9 @@
 | `--color-text-dark` | `neutral.textDark` | `#0F172A` | Body text utama |
 | `--color-text-secondary` | `neutral.textSecondary` | `#475569` | Subtitle, deskripsi, body sekunder |
 | `--color-text-muted` | `neutral.textMuted` | `#64748B` | Timestamp, metadata, placeholder |
+| `--color-slate-800` | `neutral.slate800` | `#1E293B` | Surface gelap Lightbox media & viewer overlay |
+| `--color-slate-700` | `neutral.slate700` | `#334155` | Border & kontrol sekunder pada Lightbox gelap |
+| `--color-slate-400` | `neutral.slate400` | `#94A3B8` | Teks caption / metadata sekunder pada Lightbox gelap |
 
 ### 2.3 Semantic & Soft Tints
 | Token CSS | Hex | Pasangan Text / Border | Penggunaan |

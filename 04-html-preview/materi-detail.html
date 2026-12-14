@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viewer Materi — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="materi-detail" data-nav="materi">
+  <div id="icc-navbar"></div>
+
+  <main class="section" style="padding-top:28px;">
+    <div class="container">
+      <div class="breadcrumb" id="mv-breadcrumb" style="margin-bottom:14px;"></div>
+
+      <div class="viewer-layout">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="pill-badge pill-badge--navy" id="mv-format-badge">PDF</span>
+              <span class="pill-badge pill-badge--blue" id="mv-topic-badge">Keamanan Akun</span>
+            </div>
+            <h1 id="mv-title" style="font-size:var(--text-2xl);">Memuat Materi...</h1>
+            <p id="mv-meta" class="text-muted" style="font-size:var(--text-sm);"></p>
+            <p id="mv-summary" class="text-secondary" style="font-size:var(--text-base);line-height:1.65;"></p>
+          </div>
+
+          <div id="mv-viewer-mount"></div>
+
+          <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:12px;">
+            <h2 style="font-size:var(--text-lg);">Poin Praktis untuk UMKM</h2>
+            <ul id="mv-keypoints" style="padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--color-text-dark);font-size:var(--text-base);"></ul>
+            <div id="mv-complete-box" style="margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:18px;">
+          <div class="card" id="mv-side-class" style="padding:20px;display:flex;flex-direction:column;gap:12px;"></div>
+
+          <div class="card" style="padding:20px;background:var(--color-blue-tint);border-color:var(--color-blue-border);display:flex;flex-direction:column;gap:8px;">
+            <h3 style="font-size:var(--text-md);">Ada Kendala Praktik?</h3>
+            <p class="text-secondary" style="font-size:var(--text-xs);">Diskusikan materi ini dengan Mentor &amp; Cyber Guardian STEI ITB di Forum Diskusi.</p>
+            <a href="forum.html" class="btn btn--outline btn--sm btn--full">Tanya di Forum →</a>
+          </div>
+
+          <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px;">
+            <h3 style="font-size:var(--text-md);">Materi Terkait Lainnya</h3>
+            <div id="mv-related-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>

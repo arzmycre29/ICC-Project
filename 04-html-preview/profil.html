@@ -59,7 +59,7 @@
                 </div>
                 <div class="form-group">
                   <div class="form-label-row">
-                    <label class="form-label" for="input-email">Email Akun</label>
+                    <label class="form-label" for="input-email">Nomor HP / WhatsApp</label>
                     <span class="form-tag">Dikelola Admin</span>
                   </div>
                   <input type="email" id="input-email" class="form-input" value="budi.umkm@contoh.id" readonly>
@@ -119,7 +119,7 @@
 
           <!-- Default Tab 3: Preferensi Notifikasi (Dynamic per Role) -->
           <section class="card profile-panel is-hidden" data-prof-panel="notifikasi">
-            <h2 style="font-size:1.12rem;margin-bottom:18px;">Preferensi Notifikasi (In-App &amp; Email SMTP)</h2>
+            <h2 style="font-size:1.12rem;margin-bottom:18px;">Preferensi Notifikasi (In-App &amp; WhatsApp)</h2>
             <div id="prof-notif-list" style="display:flex;flex-direction:column;gap:12px;"></div>
           </section>
 
@@ -130,26 +130,28 @@
     </div>
   </main>
 
-  <!-- Modal Tambah Akun Baru (Admin) -->
+  <!-- Modal Tambah Akun Baru (Admin — Nomor HP & WhatsApp Invite) -->
   <div class="modal-backdrop" id="modal-add-account" role="dialog" aria-modal="true" aria-labelledby="modal-add-acc-title">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
         <div>
           <span class="pill-badge pill-badge--blue" style="margin-bottom:6px;">PROVISIONING AKUN ADMIN</span>
-          <h2 id="modal-add-acc-title" style="font-size:1.15rem;">Tambah Akun Pengguna Baru</h2>
-          <p class="text-secondary" style="font-size:0.82rem;margin-top:2px;">Tautan aktivasi password awal akan dikirim otomatis ke email pengguna via SMTP.</p>
+          <h2 id="modal-add-acc-title" style="font-size:var(--text-lg);">Tambah Akun Pengguna Baru</h2>
+          <p class="text-secondary" id="add-acc-modal-sub" style="font-size:var(--text-sm);margin-top:2px;">Daftarkan akun menggunakan Nomor HP. Setelah akun dibuat, kirim tautan aktivasi langsung via WhatsApp.</p>
         </div>
         <button type="button" class="icon-btn" id="close-add-account" aria-label="Tutup">✕</button>
       </div>
+
+      <!-- Step 1: Form Tambah Akun -->
       <form id="form-add-account" style="display:flex;flex-direction:column;gap:14px;">
         <div class="form-grid-2">
           <div class="form-group">
             <label class="form-label" for="add-acc-name">Nama Lengkap</label>
-            <input type="text" id="add-acc-name" class="form-input" placeholder="Contoh: Dewi Lestari" required>
+            <input type="text" id="add-acc-name" class="form-input" placeholder="Contoh: Siti Rahmawati" required>
           </div>
           <div class="form-group">
-            <label class="form-label" for="add-acc-email">Email Akun</label>
-            <input type="email" id="add-acc-email" class="form-input" placeholder="dewi.umkm@contoh.id" required>
+            <label class="form-label" for="add-acc-phone">Nomor HP / WhatsApp</label>
+            <input type="tel" id="add-acc-phone" class="form-input" placeholder="Contoh: 0812-3456-7890" required>
           </div>
         </div>
         <div class="form-grid-2">
@@ -168,13 +170,114 @@
             <input type="text" id="add-acc-unit" class="form-input" placeholder="Menyesuaikan role yang dipilih" required>
           </div>
         </div>
-        <label style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:var(--color-blue-soft);border:1px solid var(--color-blue-border);font-size:0.82rem;color:var(--color-navy);cursor:pointer;">
-          <input type="checkbox" checked>
-          <span>Kirim tautan aktivasi akun &amp; set password awal otomatis via Email SMTP (→ <code>aktivasi.html</code>).</span>
-        </label>
+        <div class="wa-info-banner">
+          <span>💬</span>
+          <span>Setelah tombol <strong>Buat Akun</strong> diklik, tombol <strong>Kirim via WhatsApp</strong> akan muncul untuk mengirim tautan aktivasi langsung ke nomor HP pengguna.</span>
+        </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px;">
           <button type="button" class="btn btn--outline" id="cancel-add-account">Batal</button>
-          <button type="submit" class="btn btn--ocean">Buat &amp; Kirim Undangan</button>
+          <button type="submit" class="btn btn--ocean">Buat Akun</button>
+        </div>
+      </form>
+
+      <!-- Step 2: Akun Berhasil Ditambahkan + Tombol WhatsApp -->
+      <div id="add-acc-success-view" class="is-hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card" style="padding:14px 16px;background:var(--color-teal-soft);border-color:var(--color-teal-border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="user-chip__avatar" id="add-acc-res-avatar" style="background:var(--color-teal);">SR</span>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong id="add-acc-res-name" style="color:var(--color-navy);font-size:var(--text-md);">Siti Rahmawati</strong>
+                <span class="role-badge role-badge--umkm" id="add-acc-res-role">UMKM</span>
+              </div>
+              <div id="add-acc-res-meta" class="text-secondary" style="font-size:var(--text-xs);margin-top:2px;">0812-3456-7890 • Kedai Kopi Lestari</div>
+            </div>
+          </div>
+          <span class="pill-badge pill-badge--amber">● Menunggu Aktivasi</span>
+        </div>
+
+        <div>
+          <div class="form-label" style="margin-bottom:6px;">Pratinjau Pesan Undangan WhatsApp</div>
+          <pre id="add-acc-wa-preview" class="wa-preview-box"></pre>
+        </div>
+
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" id="btn-add-acc-wa" class="btn btn--teal btn--full">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Kirim Undangan via WhatsApp ↗</span>
+        </a>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn--outline btn--sm" id="btn-add-acc-copy">Salin Pesan</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn--soft btn--sm" id="btn-add-acc-another">+ Tambah Akun Lain</button>
+            <button type="button" class="btn btn--navy btn--sm" id="btn-add-acc-done">Selesai</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Akun & Ubah Role (Admin) -->
+  <div class="modal-backdrop" id="modal-edit-account" role="dialog" aria-modal="true" aria-labelledby="modal-edit-acc-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--blue" style="margin-bottom:6px;">SUPER ADMIN — MANAJEMEN AKUN</span>
+          <h2 id="modal-edit-acc-title" style="font-size:var(--text-lg);">Edit Akun &amp; Ubah Role Pengguna</h2>
+          <p class="text-secondary" style="font-size:var(--text-sm);margin-top:2px;">Perbarui nomor HP, ubah role RBAC, atur status aktif, atau kirim ulang akses via WhatsApp.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-edit-account" aria-label="Tutup">✕</button>
+      </div>
+      <div class="card" style="padding:12px 14px;background:var(--color-bg);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="user-chip__avatar" id="edit-acc-avatar">BS</span>
+          <div>
+            <div id="edit-acc-banner-name" style="font-weight:700;font-size:var(--text-md);color:var(--color-navy);">Budi Santoso</div>
+            <div id="edit-acc-banner-phone" class="text-muted" style="font-size:var(--text-xs);">0812-3456-7890</div>
+          </div>
+        </div>
+        <span class="role-badge role-badge--umkm" id="edit-acc-banner-role">UMKM</span>
+      </div>
+      <form id="form-edit-account" style="display:flex;flex-direction:column;gap:14px;">
+        <input type="hidden" id="edit-acc-id">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-acc-name">Nama Lengkap</label>
+            <input type="text" id="edit-acc-name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-acc-phone">Nomor HP / WhatsApp</label>
+            <input type="tel" id="edit-acc-phone" class="form-input" required>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="edit-acc-role">Role Pengguna (RBAC)</label>
+            <select id="edit-acc-role" class="form-input">
+              <option value="umkm">UMKM / Registered User</option>
+              <option value="mentor">Mentor</option>
+              <option value="guardian">Cyber Guardian</option>
+              <option value="creator">Content Creator</option>
+              <option value="admin">Super Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-acc-unit">Nama Usaha / Unit Instansi</label>
+            <input type="text" id="edit-acc-unit" class="form-input" required>
+          </div>
+        </div>
+        <div class="pref-row" style="background:var(--color-blue-soft);border-color:var(--color-blue-border);">
+          <div style="font-weight:600;font-size:var(--text-sm);color:var(--color-navy);">Status Akun Aktif (dapat login ke platform)</div>
+          <label class="switch">
+            <input type="checkbox" id="edit-acc-active" checked>
+            <span class="switch__slider"></span>
+          </label>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:4px;">
+          <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn--teal-soft btn--sm" id="btn-edit-acc-wa">Kirim Akses via WhatsApp ↗</a>
+          <button type="submit" class="btn btn--navy btn--sm">Simpan Perubahan</button>
         </div>
       </form>
     </div>
@@ -193,7 +296,7 @@
       <form id="form-create-class" style="display:flex;flex-direction:column;gap:14px;">
         <div class="form-grid-2">
           <div class="form-group"><label class="form-label">Nama Kelas</label><input type="text" class="form-input" placeholder="Contoh: Audit Keamanan Toko Online" required></div>
-          <div class="form-group"><label class="form-label">Batch / Gelombang</label><select class="form-input"><option>Batch 2 — 2026</option><option>Batch 1 — 2026</option></select></div>
+          <div class="form-group"><label class="form-label" for="cls-batch-select">Batch / Gelombang</label><select id="cls-batch-select" class="form-input"><option>Batch 2 — 2026</option><option>Batch 1 — 2026</option></select></div>
         </div>
         <div class="form-grid-2">
           <div class="form-group"><label class="form-label">Mentor Pengampu</label><select class="form-input"><option>Dr. Rina Wijaya, S.T., M.T.</option></select></div>
@@ -223,12 +326,84 @@
           <div class="form-group"><label class="form-label">Tipe Konten</label><select class="form-input"><option>Dokumen PDF (Cloud Storage)</option><option>Video Embed (YouTube / Vimeo)</option><option>Kuis Skor Otomatis</option></select></div>
           <div class="form-group"><label class="form-label">Kelas Tujuan</label><select class="form-input"><option>Fundamental Keamanan Digital — Batch 1</option><option>Anti-Phishing &amp; Transaksi QRIS</option></select></div>
         </div>
-        <div class="form-group"><label class="form-label">Judul Materi / Kuis</label><input type="text" class="form-input" placeholder="Contoh: Checklist Mengamankan WhatsApp Business" required></div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Judul Materi / Kuis</label><input type="text" class="form-input" placeholder="Contoh: Checklist Mengamankan WhatsApp Business" required></div>
+          <div class="form-group"><label class="form-label" for="mat-topic-select">Kategori Topik (Master Data)</label><select id="mat-topic-select" class="form-input"><option>Keamanan Akun</option><option>Anti-Phishing</option><option>Transaksi &amp; POS</option></select></div>
+        </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
           <button type="button" class="btn btn--outline" data-close-modal="modal-add-material">Batal</button>
           <button type="submit" class="btn btn--ocean">Simpan &amp; Alokasikan</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Kelola Kelas & Enrollment UMKM (Super Admin) -->
+  <div class="modal-backdrop" id="modal-class-enrollment" role="dialog" aria-modal="true" aria-labelledby="modal-enroll-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--blue" style="margin-bottom:6px;">SUPER ADMIN — KELOLA KELAS &amp; ENROLLMENT</span>
+          <h2 id="modal-enroll-title" style="font-size:var(--text-lg);">Kelola Pengampu &amp; Peserta UMKM</h2>
+          <p class="text-secondary" style="font-size:var(--text-sm);margin-top:2px;">Ubah status kelas, tugaskan Mentor/Cyber Guardian, dan masukkan peserta UMKM ke kelas.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-class-enrollment" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-class-enrollment" style="display:flex;flex-direction:column;gap:14px;">
+        <input type="hidden" id="enroll-cls-id">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="enroll-cls-title">Nama Kelas</label>
+            <input type="text" id="enroll-cls-title" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="enroll-cls-status">Status Kelas</label>
+            <select id="enroll-cls-status" class="form-input">
+              <option value="Aktif">Aktif</option>
+              <option value="Draft">Draft</option>
+              <option value="Arsip">Arsip</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="enroll-cls-mentor">Mentor Pengampu</label>
+            <input type="text" id="enroll-cls-mentor" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="enroll-cls-guardians">Cyber Guardian (pisahkan koma)</label>
+            <input type="text" id="enroll-cls-guardians" class="form-input">
+          </div>
+        </div>
+        <div>
+          <div class="form-label" style="margin-bottom:6px;">Peserta UMKM Terdaftar (Enrollment)</div>
+          <div id="enroll-umkm-list" style="display:flex;flex-direction:column;gap:8px;max-height:210px;overflow-y:auto;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
+          <a href="kelas-detail.html" id="enroll-open-room" class="btn btn--soft btn--sm">Buka Ruang Kelas →</a>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn--outline btn--sm" data-close-modal="modal-class-enrollment">Tutup</button>
+            <button type="submit" class="btn btn--navy btn--sm">Simpan Perubahan Kelas</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detail Log Aktivitas Peserta (Mentor & Cyber Guardian) -->
+  <div class="modal-backdrop" id="modal-student-log" role="dialog" aria-modal="true" aria-labelledby="modal-slog-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--teal" style="margin-bottom:6px;">LOG AKTIVITAS &amp; ASSESSMENT</span>
+          <h2 id="modal-slog-title" style="font-size:var(--text-lg);">Detail Progres Peserta UMKM</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-student-log" aria-label="Tutup">✕</button>
+      </div>
+      <div id="modal-slog-body" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn--navy btn--sm" data-close-modal="modal-student-log">Tutup</button>
+      </div>
     </div>
   </div>
 

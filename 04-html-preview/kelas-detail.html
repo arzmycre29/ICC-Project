@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Kelas &amp; Modul — ITB Cyber Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body id="top" data-page="kelas-detail" data-nav="kelas">
+  <div id="icc-navbar"></div>
+
+  <main class="section" style="padding-top:28px;">
+    <div class="container">
+      <div class="breadcrumb" style="margin-bottom:14px;">
+        <a href="index.html">Beranda</a> / <a href="kelas.html">Kelas</a> / <span id="cd-bc-title">Ruang Kelas</span>
+      </div>
+
+      <section class="card classroom-header-card" style="margin-bottom:24px;">
+        <div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="pill-badge pill-badge--blue" id="cd-batch">Batch 1 — 2026</span>
+            <span class="pill-badge pill-badge--teal" id="cd-status">● Aktif</span>
+          </div>
+          <h1 id="cd-title">Fundamental Keamanan Digital UMKM</h1>
+          <p class="classroom-header-desc" id="cd-desc"></p>
+          <div class="classroom-header-staff" id="cd-staff"></div>
+        </div>
+        <div class="classroom-progress-box" id="cd-progress-box"></div>
+      </section>
+
+      <div class="classroom-layout">
+        <div>
+          <div class="classroom-tabs" id="cd-tabs"></div>
+          <div id="cd-main-panel"></div>
+        </div>
+
+        <aside id="cd-sidebar" style="display:flex;flex-direction:column;gap:18px;"></aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Tambah Modul (Mentor / Cyber Guardian / Admin) -->
+  <div class="modal-backdrop" id="modal-cd-add-mod" role="dialog" aria-modal="true" aria-labelledby="modal-cd-add-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--blue" style="margin-bottom:6px;">ALOKASI MODUL KELAS</span>
+          <h2 id="modal-cd-add-title" style="font-size:var(--text-lg);">Tambah Modul PDF / Video / Kuis</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-cd-add-mod" aria-label="Tutup">✕</button>
+      </div>
+      <form id="form-cd-add-mod" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="cd-mod-chapter">Bab / Sesi Kelas</label>
+            <select id="cd-mod-chapter" class="form-input"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cd-mod-type">Tipe Modul</label>
+            <select id="cd-mod-type" class="form-input">
+              <option value="PDF">Dokumen PDF</option>
+              <option value="Video">Video Tutorial</option>
+              <option value="Kuis">Kuis Otomatis</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cd-mod-title">Judul Modul</label>
+          <input type="text" id="cd-mod-title" class="form-input" placeholder="Contoh: Checklist Keamanan Akun Tokopedia &amp; Shopee" required>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--outline" data-close-modal="modal-cd-add-mod">Batal</button>
+          <button type="submit" class="btn btn--ocean">Tambahkan ke Kelas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Log Aktivitas Peserta -->
+  <div class="modal-backdrop" id="modal-cd-student-log" role="dialog" aria-modal="true" aria-labelledby="modal-cd-slog-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--teal" style="margin-bottom:6px;">LOG AKTIVITAS PESERTA</span>
+          <h2 id="modal-cd-slog-title" style="font-size:var(--text-lg);">Riwayat Belajar &amp; Skor Kuis</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-cd-student-log" aria-label="Tutup">✕</button>
+      </div>
+      <div id="cd-slog-body" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn--navy btn--sm" data-close-modal="modal-cd-student-log">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="icc-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/learning.js"></script>
+</body>
+</html>
