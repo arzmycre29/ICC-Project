@@ -332,13 +332,39 @@
     const activeRole = window.ICC_STATE.getRole();
     const activePage = document.body.dataset.page || 'home';
 
+    const buildFeedbackUrl = () => {
+      const pageMeta = PREVIEW_PAGES.find(p => p.id === activePage);
+      const pageLabel = pageMeta ? pageMeta.label : activePage;
+      const w = window.innerWidth;
+      const vpLabel = w >= 1024 ? 'Desktop' : (w >= 640 ? 'Tablet' : 'Mobile');
+      const params = new URLSearchParams({
+        template: 'revisi-ui.yml',
+        title: `[Revisi UI] ${pageLabel} (${activeRole.shortLabel}) — `,
+        halaman: `${pageLabel} — ${window.location.href}`,
+        role: activeRole.label,
+        viewport: `${vpLabel} (${w}x${window.innerHeight}px)`
+      });
+      return `https://github.com/arzmycre29/ICC-Project/issues/new?${params.toString()}`;
+    };
+
     if (minimized) {
       mount.innerHTML = `
-        <button type="button" class="preview-dock__fab" id="icc-dock-expand" title="Buka Preview Role Switcher">
-          <span class="preview-dock__pulse"></span>
-          <span>Preview: ${activeRole.shortLabel}</span>
-        </button>
+        <div class="preview-dock__fab-group">
+          <a href="${buildFeedbackUrl()}" target="_blank" rel="noopener noreferrer" class="preview-dock__fab preview-dock__fab--revisi" id="icc-feedback-fab" title="Ajukan Revisi / Komen Halaman Ini">
+            <span>+ Revisi</span>
+          </a>
+          <button type="button" class="preview-dock__fab" id="icc-dock-expand" title="Buka Preview Role Switcher">
+            <span class="preview-dock__pulse"></span>
+            <span>Preview: ${activeRole.shortLabel}</span>
+          </button>
+        </div>
       `;
+      const feedbackFab = document.getElementById('icc-feedback-fab');
+      if (feedbackFab) {
+        feedbackFab.addEventListener('click', () => {
+          feedbackFab.href = buildFeedbackUrl();
+        });
+      }
       document.getElementById('icc-dock-expand').addEventListener('click', () => {
         window.ICC_STATE.setDockMinimized(false);
         renderPreviewDock();
@@ -355,21 +381,6 @@
     const pageLinks = PREVIEW_PAGES.map(p => `
       <a href="${p.href}" class="preview-page-link ${p.id === activePage ? 'is-active' : ''}">${p.label}</a>
     `).join('');
-
-    const buildFeedbackUrl = () => {
-      const pageMeta = PREVIEW_PAGES.find(p => p.id === activePage);
-      const pageLabel = pageMeta ? pageMeta.label : activePage;
-      const w = window.innerWidth;
-      const vpLabel = w >= 1024 ? 'Desktop' : (w >= 640 ? 'Tablet' : 'Mobile');
-      const params = new URLSearchParams({
-        template: 'revisi-ui.yml',
-        title: `[Revisi UI] ${pageLabel} (${activeRole.shortLabel}) — `,
-        halaman: `${pageLabel} — ${window.location.href}`,
-        role: activeRole.label,
-        viewport: `${vpLabel} (${w}x${window.innerHeight}px)`
-      });
-      return `https://github.com/arzmycre29/ICC-Project/issues/new?${params.toString()}`;
-    };
 
     mount.innerHTML = `
       <div class="preview-dock__panel">

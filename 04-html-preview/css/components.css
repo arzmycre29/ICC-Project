@@ -933,6 +933,12 @@ textarea.form-input {
   font-family: var(--font-body);
 }
 
+.preview-dock__fab-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .preview-dock__fab {
   display: inline-flex;
   align-items: center;
@@ -951,6 +957,14 @@ textarea.form-input {
 .preview-dock__fab:hover {
   background: var(--color-cobalt);
   transform: translateY(-2px);
+}
+
+.preview-dock__fab--revisi {
+  background: var(--color-ocean);
+}
+
+.preview-dock__fab--revisi:hover {
+  background: var(--color-ocean-hover);
 }
 
 .preview-dock__pulse {
