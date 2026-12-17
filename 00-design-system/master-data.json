@@ -1,0 +1,38 @@
+{
+  "$comment": "ITB Cyber Clinic — Single Source of Truth Master Data (Synced 1:1 with 04-html-preview/js/data.js & FigCraft)",
+  "version": "1.0.0",
+  "forumCategories": [
+    { "id": "fc1", "name": "Keamanan WhatsApp", "active": true, "adminOnly": false },
+    { "id": "fc2", "name": "Media Sosial", "active": true, "adminOnly": false },
+    { "id": "fc3", "name": "Transaksi & QRIS", "active": true, "adminOnly": false },
+    { "id": "fc4", "name": "Perangkat Kasir", "active": true, "adminOnly": false },
+    { "id": "fc5", "name": "Phishing & Penipuan", "active": true, "adminOnly": false },
+    { "id": "fc6", "name": "Pengumuman", "active": true, "adminOnly": true }
+  ],
+  "forumPrefixes": [
+    { "id": "fp1", "name": "Tanya", "active": true, "adminOnly": false },
+    { "id": "fp2", "name": "Diskusi", "active": true, "adminOnly": false },
+    { "id": "fp3", "name": "Share", "active": true, "adminOnly": false },
+    { "id": "fp4", "name": "Info", "active": true, "adminOnly": true }
+  ],
+  "articleCategories": [
+    { "id": "ac1", "name": "Tips Keamanan", "active": true },
+    { "id": "ac2", "name": "Berita Program", "active": true },
+    { "id": "ac3", "name": "Pengumuman", "active": true }
+  ],
+  "materiTopics": [
+    { "id": "mt1", "name": "Keamanan Akun", "active": true },
+    { "id": "mt2", "name": "Anti-Phishing", "active": true },
+    { "id": "mt3", "name": "Transaksi & POS", "active": true }
+  ],
+  "batches": [
+    { "id": "b1", "name": "Batch 1 — 2026", "period": "Nov 2026 – Jan 2027", "status": "Aktif" },
+    { "id": "b2", "name": "Batch 2 — 2026", "period": "Feb 2027 – Apr 2027", "status": "Draft" }
+  ],
+  "systemSettings": {
+    "privacyBanner": "Demi keamanan usaha Anda, jangan cantumkan kode OTP, password, atau nomor rekening di forum publik.",
+    "coordinatorContact": "admin@cyberclinic.itb.ac.id • Koordinator Program: 022-2500935",
+    "smtpSender": "ITB Cyber Clinic Official (+62 811-2000-001)",
+    "guestForumPreview": true
+  }
+}

@@ -573,7 +573,10 @@
         subpageEl.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
             <div><h2 style="font-size:var(--text-lg);">Manajemen Akun Pengguna</h2><p class="text-secondary" style="font-size:var(--text-sm);">Seluruh akun 5 Role dibuat &amp; dikelola Admin menggunakan Nomor HP. Kirim tautan aktivasi via WhatsApp.</p></div>
-            <button type="button" class="btn btn--ocean btn--sm" id="btn-inline-add-acc">+ Tambah Akun Baru</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--outline btn--sm" id="btn-inline-import-batch">⬆ Import Batch</button>
+              <button type="button" class="btn btn--ocean btn--sm" id="btn-inline-add-acc">+ Tambah Akun Baru</button>
+            </div>
           </div>
           <div class="mini-stats-4" style="margin-bottom:14px;">
             <div class="mini-stat"><div class="mini-stat__val" style="color:var(--color-navy);">${accounts.length}</div><div class="mini-stat__lbl">Total Akun</div></div>
@@ -610,6 +613,8 @@
 
         const addBtn = document.getElementById('btn-inline-add-acc');
         if (addBtn) addBtn.addEventListener('click', openAddAccountModal);
+        const batchBtn = document.getElementById('btn-inline-import-batch');
+        if (batchBtn) batchBtn.addEventListener('click', openImportBatchModal);
         const searchEl = document.getElementById('admin-acc-search');
         if (searchEl) searchEl.addEventListener('input', () => { adminSearch = searchEl.value.trim().toLowerCase(); renderSubPage(role); });
         subpageEl.querySelectorAll('[data-admin-rf]').forEach(b => b.addEventListener('click', () => { adminRoleFilter = b.dataset.adminRf; renderSubPage(role); }));
@@ -1328,6 +1333,248 @@
     if (addAnotherBtn) addAnotherBtn.addEventListener('click', resetAddAccountModalView);
     const doneAddBtn = document.getElementById('btn-add-acc-done');
     if (doneAddBtn) doneAddBtn.addEventListener('click', closeAddAccountModal);
+
+    // ---- Batch Account Upload (CSV / JSON / XLSX fallback) ----
+    const modalBatch = document.getElementById('modal-import-batch');
+    let parsedBatchRows = [];
+    let importedBatchAccounts = [];
+
+    function setBatchStep(step) {
+      const s1 = document.getElementById('batch-step-1');
+      const s2 = document.getElementById('batch-step-2');
+      const s3 = document.getElementById('batch-step-3');
+      const badge = document.getElementById('batch-step-badge');
+      if (!s1 || !s2 || !s3) return;
+      s1.classList.toggle('is-hidden', step !== 1);
+      s2.classList.toggle('is-hidden', step !== 2);
+      s3.classList.toggle('is-hidden', step !== 3);
+      if (badge) {
+        badge.textContent = step === 1
+          ? 'STEP 1 / 3 — UPLOAD & TEMPLATE'
+          : (step === 2 ? 'STEP 2 / 3 — PREVIEW & VALIDASI DRY-RUN' : 'STEP 3 / 3 — SELESAI & DISTRIBUSI WA');
+      }
+    }
+
+    function openImportBatchModal() {
+      if (!modalBatch) return;
+      parsedBatchRows = [];
+      importedBatchAccounts = [];
+      const sel = document.getElementById('batch-enroll-class');
+      if (sel) {
+        const clsList = window.ICC_STATE.getClasses();
+        sel.innerHTML = '<option value="">— Hanya buat akun (tanpa auto-enroll kelas) —</option>' +
+          clsList.map(c => `<option value="${c.id}">${c.title} (${c.batch})</option>`).join('');
+      }
+      const finp = document.getElementById('batch-file-input');
+      if (finp) finp.value = '';
+      setBatchStep(1);
+      modalBatch.classList.add('is-open');
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function validateBatchRows(rawRows) {
+      const existingPhones = new Set(window.ICC_STATE.getAccounts().map(a => (a.phone || '').replace(/\D/g, '')));
+      const seenInFile = new Set();
+      const validRoles = new Set(['umkm', 'mentor', 'guardian', 'creator', 'admin']);
+      return rawRows.map((r, idx) => {
+        const name = String(r.nama_lengkap || r.name || '').trim();
+        const phoneRaw = String(r.nomor_hp || r.phone || '').trim();
+        const digits = phoneRaw.replace(/\D/g, '');
+        const roleKey = String(r.role || 'umkm').trim().toLowerCase();
+        const unit = String(r.nama_usaha_unit || r.unit || '').trim();
+        let status = 'valid';
+        let reason = 'Siap diimpor';
+        if (!name || name.length < 2) { status = 'error'; reason = 'Nama terlalu pendek'; }
+        else if (digits.length < 10 || digits.length > 15) { status = 'error'; reason = 'Nomor HP harus 10–15 digit'; }
+        else if (!validRoles.has(roleKey)) { status = 'error'; reason = `Role "${roleKey}" tidak valid`; }
+        else if (!unit) { status = 'error'; reason = 'Nama usaha/unit kosong'; }
+        else if (existingPhones.has(digits) || seenInFile.has(digits)) { status = 'duplicate'; reason = 'Nomor HP duplikat (dilewati)'; }
+        seenInFile.add(digits);
+        return { rowNo: idx + 1, name, phone: phoneRaw, role: roleKey, unit, status, reason };
+      });
+    }
+
+    function renderBatchPreview(rows) {
+      parsedBatchRows = rows;
+      const validCnt = rows.filter(r => r.status === 'valid').length;
+      const dupCnt = rows.filter(r => r.status === 'duplicate').length;
+      const errCnt = rows.filter(r => r.status === 'error').length;
+      const pillsEl = document.getElementById('batch-summary-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = `
+          <span class="pill-badge pill-badge--teal">✓ ${validCnt} Valid</span>
+          <span class="pill-badge pill-badge--amber">⚠ ${dupCnt} Duplikat HP</span>
+          <span class="pill-badge" style="background:var(--color-red-soft);color:var(--color-red-text);">✕ ${errCnt} Error</span>`;
+      }
+      const listEl = document.getElementById('batch-preview-list');
+      if (listEl) {
+        listEl.innerHTML = rows.map(r => {
+          const cls = r.status === 'duplicate' ? 'batch-preview-row--warn' : (r.status === 'error' ? 'batch-preview-row--err' : '');
+          const icon = r.status === 'valid' ? '✓' : (r.status === 'duplicate' ? '⚠' : '✕');
+          return `<div class="batch-preview-row ${cls}">
+            <div><strong style="color:var(--color-navy);">${icon} ${r.name || '(Kosong)'}</strong> <span class="text-muted">(${r.phone || '-'})</span><div class="text-secondary" style="font-size:var(--text-xs);">${r.unit || '-'} • ${r.reason}</div></div>
+            <div>${roleBadgeHtml(r.role)}</div>
+          </div>`;
+        }).join('');
+      }
+      const confirmBtn = document.getElementById('btn-batch-confirm');
+      if (confirmBtn) {
+        confirmBtn.textContent = `Impor ${validCnt} Akun Valid →`;
+        confirmBtn.disabled = validCnt === 0;
+      }
+      setBatchStep(2);
+    }
+
+    function parseCsvText(text) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
+      return lines.slice(1).map(line => {
+        const vals = line.split(',').map(v => v.trim().replace(/^"|"$/g, ''));
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] || ''; });
+        return obj;
+      });
+    }
+
+    const dlCsvBtn = document.getElementById('btn-dl-tpl-csv');
+    if (dlCsvBtn) {
+      dlCsvBtn.addEventListener('click', () => {
+        const csv = 'nama_lengkap,nomor_hp,role,nama_usaha_unit\nDewi Lestari,0813-2200-4455,umkm,Warung Kopi Nusantara\nFajar Pratama,0812-8899-1122,guardian,18222099 — STI STEI ITB\n';
+        downloadTextFile('template-import-akun-itb-cyber-clinic.csv', csv, 'text/csv;charset=utf-8;');
+        window.ICC_STATE.showToast('Template .CSV berhasil diunduh');
+      });
+    }
+    const dlJsonBtn = document.getElementById('btn-dl-tpl-json');
+    if (dlJsonBtn) {
+      dlJsonBtn.addEventListener('click', () => {
+        const sample = [
+          { nama_lengkap: 'Dewi Lestari', nomor_hp: '0813-2200-4455', role: 'umkm', nama_usaha_unit: 'Warung Kopi Nusantara' },
+          { nama_lengkap: 'Fajar Pratama', nomor_hp: '0812-8899-1122', role: 'guardian', nama_usaha_unit: '18222099 — STI STEI ITB' }
+        ];
+        downloadTextFile('template-import-akun-itb-cyber-clinic.json', JSON.stringify(sample, null, 2), 'application/json');
+        window.ICC_STATE.showToast('Template .JSON berhasil diunduh');
+      });
+    }
+    const sampleBtn = document.getElementById('btn-load-sample-batch');
+    if (sampleBtn) {
+      sampleBtn.addEventListener('click', () => {
+        const demoRows = [
+          { nama_lengkap: 'Dewi Lestari', nomor_hp: '0813-2200-4455', role: 'umkm', nama_usaha_unit: 'Warung Kopi Nusantara' },
+          { nama_lengkap: 'Hendra Wijaya', nomor_hp: '0815-7766-3322', role: 'umkm', nama_usaha_unit: 'Konveksi Bandung Jaya' },
+          { nama_lengkap: 'Fajar Pratama', nomor_hp: '0812-8899-1122', role: 'guardian', nama_usaha_unit: '18222099 — STI STEI ITB' },
+          { nama_lengkap: 'Budi Santoso', nomor_hp: '0812-3456-7890', role: 'umkm', nama_usaha_unit: 'Toko Batik Nusantara' },
+          { nama_lengkap: 'Rina', nomor_hp: '0812', role: 'umkm', nama_usaha_unit: 'Toko Roti' }
+        ];
+        renderBatchPreview(validateBatchRows(demoRows));
+      });
+    }
+
+    const batchFileInp = document.getElementById('batch-file-input');
+    if (batchFileInp) {
+      batchFileInp.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (ext === 'xlsx' || ext === 'xls') {
+          window.ICC_STATE.showToast('Mode Preview: file .XLSX terdeteksi — memuat simulasi validasi (simpan sebagai .CSV untuk parsing langsung di browser)');
+          document.getElementById('btn-load-sample-batch')?.click();
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const text = String(reader.result || '');
+            const raw = ext === 'json' ? JSON.parse(text) : parseCsvText(text);
+            if (!Array.isArray(raw) || raw.length === 0) {
+              window.ICC_STATE.showToast('File kosong atau format tidak sesuai template');
+              return;
+            }
+            renderBatchPreview(validateBatchRows(raw));
+          } catch (_) {
+            window.ICC_STATE.showToast('Gagal membaca file — pastikan format CSV/JSON valid');
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    document.getElementById('btn-batch-back')?.addEventListener('click', () => setBatchStep(1));
+    document.getElementById('btn-batch-another')?.addEventListener('click', openImportBatchModal);
+    document.getElementById('btn-batch-confirm')?.addEventListener('click', () => {
+      const validRows = parsedBatchRows.filter(r => r.status === 'valid');
+      if (!validRows.length) return;
+      const list = window.ICC_STATE.getAccounts();
+      const targetClsId = document.getElementById('batch-enroll-class')?.value || '';
+      const classes = window.ICC_STATE.getClasses();
+      const targetCls = classes.find(c => c.id === targetClsId);
+      importedBatchAccounts = [];
+
+      validRows.forEach((r, idx) => {
+        const initials = r.name.split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('') || 'US';
+        const acc = {
+          id: 'acc-b-' + Date.now() + '-' + idx,
+          initials,
+          name: r.name,
+          phone: r.phone,
+          role: r.role,
+          unit: r.unit,
+          status: 'Menunggu Aktivasi'
+        };
+        list.unshift(acc);
+        importedBatchAccounts.push(acc);
+        if (targetCls && r.role === 'umkm') {
+          targetCls.enrolledIds = targetCls.enrolledIds || [];
+          targetCls.enrolledIds.push(acc.id);
+        }
+      });
+      window.ICC_STATE.saveAccounts(list);
+      if (targetCls) window.ICC_STATE.saveClasses(classes);
+
+      document.getElementById('batch-done-title').textContent = `✓ ${importedBatchAccounts.length} Akun Berhasil Didaftarkan`;
+      document.getElementById('batch-done-meta').textContent = targetCls
+        ? `Status: Menunggu Aktivasi • Peserta UMKM otomatis di-enroll ke "${targetCls.title}".`
+        : 'Status: Menunggu Aktivasi • Siap kirim undangan WhatsApp.';
+
+      const waListEl = document.getElementById('batch-result-wa-list');
+      if (waListEl) {
+        waListEl.innerHTML = importedBatchAccounts.map(a => {
+          const waUrl = window.ICC_STATE.formatWaUrl(a.phone, window.ICC_STATE.buildWaInviteMessage(a));
+          return `<div class="batch-preview-row">
+            <div><strong style="color:var(--color-navy);">${a.name}</strong> <span class="text-muted">(${a.phone})</span></div>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="wa-action-link">Kirim WA ↗</a>
+          </div>`;
+        }).join('');
+      }
+      setBatchStep(3);
+      activeTab = 'admin-akun';
+      renderAll();
+      window.ICC_STATE.showToast(`${importedBatchAccounts.length} akun batch berhasil diimpor!`);
+    });
+
+    document.getElementById('btn-batch-dl-rekap')?.addEventListener('click', () => {
+      if (!importedBatchAccounts.length) return;
+      const rows = ['nama_lengkap,nomor_hp,role,nama_usaha_unit,link_aktivasi,link_whatsapp'];
+      importedBatchAccounts.forEach(a => {
+        const cleanPh = encodeURIComponent(a.phone);
+        const actLink = `https://cyberclinic.itb.ac.id/aktivasi?phone=${cleanPh}`;
+        const waUrl = window.ICC_STATE.formatWaUrl(a.phone, window.ICC_STATE.buildWaInviteMessage(a));
+        rows.push(`"${a.name}","${a.phone}","${a.role}","${a.unit}","${actLink}","${waUrl}"`);
+      });
+      downloadTextFile('rekap-tautan-aktivasi-whatsapp.csv', rows.join('\n'), 'text/csv;charset=utf-8;');
+      window.ICC_STATE.showToast('Rekap CSV tautan aktivasi WhatsApp berhasil diunduh');
+    });
 
     document.querySelectorAll('[data-close-modal]').forEach(b => {
       b.addEventListener('click', () => {

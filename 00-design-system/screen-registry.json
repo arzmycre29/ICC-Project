@@ -1,0 +1,331 @@
+{
+  "$comment": "ITB Cyber Clinic — FigCraft <-> HTML Preview Parity Registry (Single Source of Truth)",
+  "version": "1.0.0",
+  "uiKitFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+  "uiKitComponents": [
+    "UI-Foundations-Colors",
+    "UI-Foundations-Typography",
+    "UI-Foundations-RoleBadges",
+    "UI-Buttons-Kit",
+    "UI-Inputs-Kit",
+    "UI-Chips-Badges-Kit",
+    "UI-Cards-Kit",
+    "UI-Navbar-Guest",
+    "UI-Navbar-LoggedIn",
+    "UI-Footer-Navy",
+    "UI-Profile-Sidebar",
+    "UI-Feedback-Toasts",
+    "UI-Feedback-EmptyStates",
+    "UI-Overlay-BellPopover",
+    "UI-Overlay-Lightbox",
+    "UI-Overlay-ConfirmDialogs",
+    "UI-Error-403-404"
+  ],
+  "screens": [
+    {
+      "id": "landing-page",
+      "title": "Landing Page (Beranda Publik)",
+      "route": "/",
+      "roles": ["Guest", "UMKM", "Mentor", "Cyber Guardian", "Content Creator", "Super Admin"],
+      "html": "04-html-preview/index.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "Landing_Desktop_1440",
+        "Landing_Tablet_768",
+        "Landing_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-Guest", "UI-Navbar-LoggedIn", "UI-Buttons-Kit", "UI-Cards-Kit", "UI-Chips-Badges-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "auth-login",
+      "title": "Login (Single Portal 6 Role)",
+      "route": "/login",
+      "roles": ["Guest"],
+      "html": "04-html-preview/login.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "Login_Desktop_1440",
+        "Login_Tablet_768",
+        "Login_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-Guest", "UI-Inputs-Kit", "UI-Buttons-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "auth-aktivasi",
+      "title": "Aktivasi Akun & Set Password Awal",
+      "route": "/aktivasi",
+      "roles": ["Guest"],
+      "html": "04-html-preview/aktivasi.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "Aktivasi_Desktop_1440",
+        "Aktivasi_Tablet_768",
+        "Aktivasi_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-Guest", "UI-Inputs-Kit", "UI-Buttons-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "auth-lupa-password",
+      "title": "Lupa Password (Step 1 Request & Step 2 Reset)",
+      "route": "/lupa-password",
+      "roles": ["Guest"],
+      "html": "04-html-preview/lupa-password.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "LupaPassword_Desktop_1440",
+        "LupaPassword_Tablet_768",
+        "LupaPassword_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-Guest", "UI-Inputs-Kit", "UI-Buttons-Kit", "UI-Feedback-Toasts", "UI-Footer-Navy"]
+    },
+    {
+      "id": "materi-list",
+      "title": "Pusat Materi (Katalog PDF & Video)",
+      "route": "/materi",
+      "roles": ["Guest", "UMKM", "Mentor", "Cyber Guardian", "Content Creator", "Super Admin"],
+      "html": "04-html-preview/materi.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "MateriList_Desktop_1440",
+        "MateriList_Tablet_768",
+        "MateriList_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Chips-Badges-Kit", "UI-Cards-Kit", "UI-Feedback-EmptyStates", "UI-Footer-Navy"]
+    },
+    {
+      "id": "materi-detail",
+      "title": "Detail Materi (PDF & Video Viewer)",
+      "route": "/materi/:id",
+      "roles": ["UMKM", "Mentor", "Cyber Guardian", "Super Admin"],
+      "html": "04-html-preview/materi-detail.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "MateriDetail_Desktop_1440",
+        "MateriDetail_Tablet_768",
+        "MateriDetail_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Buttons-Kit", "UI-Cards-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "kelas-list",
+      "title": "Daftar Kelas Pelatihan",
+      "route": "/kelas",
+      "roles": ["UMKM", "Mentor", "Cyber Guardian", "Super Admin"],
+      "html": "04-html-preview/kelas.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "KelasList_Desktop_1440",
+        "KelasList_Tablet_768",
+        "KelasList_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Cards-Kit", "UI-Chips-Badges-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "kelas-detail",
+      "title": "Ruang Kelas & Daftar Modul",
+      "route": "/kelas/:id",
+      "roles": ["UMKM", "Mentor", "Cyber Guardian", "Super Admin"],
+      "html": "04-html-preview/kelas-detail.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "KelasDetail_Desktop_1440",
+        "KelasDetail_Tablet_768",
+        "KelasDetail_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Cards-Kit", "UI-Buttons-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "kuis-runner",
+      "title": "Kuis Interaktif & Hasil Skor Otomatis",
+      "route": "/kelas/:id/kuis/:qid",
+      "roles": ["UMKM", "Mentor", "Cyber Guardian", "Super Admin"],
+      "html": "04-html-preview/kuis.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "KuisRunner_Desktop_1440",
+        "KuisRunner_Tablet_768",
+        "KuisRunner_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Cards-Kit", "UI-Buttons-Kit", "UI-Feedback-Toasts", "UI-Footer-Navy"]
+    },
+    {
+      "id": "artikel-list",
+      "title": "Pusat Artikel & Berita Publik",
+      "route": "/artikel",
+      "roles": ["Guest", "UMKM", "Mentor", "Cyber Guardian", "Content Creator", "Super Admin"],
+      "html": "04-html-preview/artikel.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "ArtikelList_Desktop_1440",
+        "ArtikelList_Tablet_768",
+        "ArtikelList_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-Guest", "UI-Chips-Badges-Kit", "UI-Cards-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "artikel-detail",
+      "title": "Detail Artikel & Berita",
+      "route": "/artikel/:slug",
+      "roles": ["Guest", "UMKM", "Mentor", "Cyber Guardian", "Content Creator", "Super Admin"],
+      "html": "04-html-preview/artikel-detail.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "ArtikelDetail_Desktop_1440",
+        "ArtikelDetail_Tablet_768",
+        "ArtikelDetail_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-Guest", "UI-Cards-Kit", "UI-Buttons-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "forum-list",
+      "title": "Forum Diskusi (Daftar Thread)",
+      "route": "/forum",
+      "roles": ["Guest", "UMKM", "Mentor", "Cyber Guardian", "Content Creator", "Super Admin"],
+      "html": "04-html-preview/forum.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "ForumList_Desktop_1440",
+        "ForumList_Tablet_768",
+        "ForumList_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Chips-Badges-Kit", "UI-Cards-Kit", "UI-Buttons-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "forum-detail",
+      "title": "Detail Thread Forum & Quote Reply",
+      "route": "/forum/:id",
+      "roles": ["Guest", "UMKM", "Mentor", "Cyber Guardian", "Content Creator", "Super Admin"],
+      "html": "04-html-preview/forum-detail.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "ForumDetail_Desktop_1440",
+        "ForumDetail_Tablet_768",
+        "ForumDetail_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Cards-Kit", "UI-Overlay-Lightbox", "UI-Overlay-ConfirmDialogs", "UI-Footer-Navy"]
+    },
+    {
+      "id": "notifikasi-center",
+      "title": "Pusat Notifikasi In-App",
+      "route": "/notifikasi",
+      "roles": ["UMKM", "Mentor", "Cyber Guardian", "Content Creator", "Super Admin"],
+      "html": "04-html-preview/notifikasi.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "Notifikasi_Desktop_1440",
+        "Notifikasi_Tablet_768",
+        "Notifikasi_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Overlay-BellPopover", "UI-Cards-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "profil-umkm",
+      "title": "Workspace Role — UMKM (Profil, Kelas & Progres, Pertanyaan Forum)",
+      "route": "/profil (role=umkm)",
+      "roles": ["UMKM"],
+      "html": "04-html-preview/profil.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "UMKM_Profil_Desktop_1440",
+        "UMKM_Profil_Tablet_768",
+        "UMKM_Profil_Mobile_390",
+        "UMKM_Kelas_Desktop_1440",
+        "UMKM_Kelas_Tablet_768",
+        "UMKM_Kelas_Mobile_390",
+        "UMKM_Forum_Desktop_1440",
+        "UMKM_Forum_Tablet_768",
+        "UMKM_Forum_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Profile-Sidebar", "UI-Foundations-RoleBadges", "UI-Inputs-Kit", "UI-Cards-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "profil-mentor",
+      "title": "Workspace Role — Mentor (Profil, Kelas & Quiz Builder, Progres Peserta)",
+      "route": "/profil (role=mentor)",
+      "roles": ["Mentor"],
+      "html": "04-html-preview/profil.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "Mentor_Profil_Desktop_1440",
+        "Mentor_Profil_Tablet_768",
+        "Mentor_Profil_Mobile_390",
+        "Mentor_KelasMateri_Desktop_1440",
+        "Mentor_KelasMateri_Tablet_768",
+        "Mentor_KelasMateri_Mobile_390",
+        "Mentor_Progres_Desktop_1440",
+        "Mentor_Progres_Tablet_768",
+        "Mentor_Progres_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Profile-Sidebar", "UI-Foundations-RoleBadges", "UI-Inputs-Kit", "UI-Cards-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "profil-guardian",
+      "title": "Workspace Role — Cyber Guardian (Profil, Kelas Dampingan, Antrean Forum)",
+      "route": "/profil (role=guardian)",
+      "roles": ["Cyber Guardian"],
+      "html": "04-html-preview/profil.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "Guardian_Profil_Desktop_1440",
+        "Guardian_Profil_Tablet_768",
+        "Guardian_Profil_Mobile_390",
+        "Guardian_Kelas_Desktop_1440",
+        "Guardian_Kelas_Tablet_768",
+        "Guardian_Kelas_Mobile_390",
+        "Guardian_AntreanForum_Desktop_1440",
+        "Guardian_AntreanForum_Tablet_768",
+        "Guardian_AntreanForum_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Profile-Sidebar", "UI-Foundations-RoleBadges", "UI-Cards-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "profil-creator",
+      "title": "Workspace Role — Content Creator (Profil, Kelola Artikel & Editor, Draft & Kategori)",
+      "route": "/profil (role=creator)",
+      "roles": ["Content Creator"],
+      "html": "04-html-preview/profil.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "Creator_Profil_Desktop_1440",
+        "Creator_Profil_Tablet_768",
+        "Creator_Profil_Mobile_390",
+        "Creator_KelolaArtikel_Desktop_1440",
+        "Creator_KelolaArtikel_Tablet_768",
+        "Creator_KelolaArtikel_Mobile_390",
+        "Creator_EditorArtikel_Desktop_1440",
+        "Creator_EditorArtikel_Tablet_768",
+        "Creator_EditorArtikel_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Profile-Sidebar", "UI-Foundations-RoleBadges", "UI-Inputs-Kit", "UI-Cards-Kit", "UI-Footer-Navy"]
+    },
+    {
+      "id": "profil-admin",
+      "title": "Workspace Role — Super Admin (Profil, Akun, Kelas, Moderasi, Artikel, Master Data)",
+      "route": "/profil (role=admin)",
+      "roles": ["Super Admin"],
+      "html": "04-html-preview/profil.html",
+      "figcraftFile": "01-figcraft-files/itb-cyber-clinic-master.figcraft",
+      "expectedFrames": [
+        "Admin_Profil_Desktop_1440",
+        "Admin_Profil_Tablet_768",
+        "Admin_Profil_Mobile_390",
+        "Admin_Akun_Desktop_1440",
+        "Admin_Akun_Tablet_768",
+        "Admin_Akun_Mobile_390",
+        "Admin_Kelas_Desktop_1440",
+        "Admin_Kelas_Tablet_768",
+        "Admin_Kelas_Mobile_390",
+        "Admin_Moderasi_Desktop_1440",
+        "Admin_Moderasi_Tablet_768",
+        "Admin_Moderasi_Mobile_390",
+        "Admin_Artikel_Desktop_1440",
+        "Admin_Artikel_Tablet_768",
+        "Admin_Artikel_Mobile_390",
+        "Admin_MasterData_Desktop_1440",
+        "Admin_MasterData_Tablet_768",
+        "Admin_MasterData_Mobile_390"
+      ],
+      "usesComponents": ["UI-Navbar-LoggedIn", "UI-Profile-Sidebar", "UI-Foundations-RoleBadges", "UI-Inputs-Kit", "UI-Cards-Kit", "UI-Overlay-ConfirmDialogs", "UI-Footer-Navy"]
+    }
+  ]
+}

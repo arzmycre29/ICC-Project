@@ -21,14 +21,23 @@ Sebelum membuat halaman baru, komponen baru, atau merevisi tampilan yang sudah a
 - **Zero Hardcoded Hex:** Dilarang menuliskan kode warna `#HEX` langsung di `base.css`, `components.css`, `pages.css`, atau style inline HTML. Semua warna wajib berasal dari `var(--color-*)` di `tokens.css`. Jika butuh tint semantik baru, tambahkan dulu ke `tokens.json`, `DESIGN.md`, dan `tokens.css`.
 - **Spacing & Radius:** Gunakan skala kelipatan `4px` (`var(--space-*)`) dan radius baku (`var(--radius-xs | sm | md | lg | xl | pill)`).
 
-## 4. Standar Produk & Viewport
-- **3 Breakpoint Wajib (FigCraft & Responsive CSS):** Desktop (`1440px`, container `1200px`), Tablet (`768px`, padding `32px`), Mobile (`390px`, padding `20px`).
+## 4. Standar Produk, Viewport, & Aturan Design-First (Parity Gate)
+- **3 Breakpoint Wajib (FigCraft & Responsive CSS):** Desktop (`1440px`, container `1200px`), Tablet (`768px`, padding `32px`), Mobile (`390px`, padding `20px`) — wajib penuh untuk seluruh halaman publik maupun dashboard internal.
 - **6 Role & Kebijakan Akun:** Guest (tanpa register mandiri — tombol header hanya `Masuk`), plus 5 Role Login (`Super Admin`, `Mentor`, `Cyber Guardian`, `Content Creator`, `UMKM`) dengan warna badge sesuai `DESIGN.md`.
 - **Logo Footer:** Wajib menggunakan `logo-footer-white.png` langsung di atas `#1F2458` tanpa kotak pill putih.
+- **Aturan Keras Design-First (Anti-Drift FigCraft ↔ HTML):**
+  - Dilarang menambah halaman, section besar, modal, atau komponen baru di `04-html-preview/` tanpa frame 3 viewport dan komponen UI Kit (`UI-*`) yang sesuai di [01-figcraft-files/itb-cyber-clinic-master.figcraft](01-figcraft-files/itb-cyber-clinic-master.figcraft).
+  - Setiap halaman & komponen wajib terdaftar di [00-design-system/screen-registry.json](00-design-system/screen-registry.json) dan data kategori/dropdown wajib merujuk ke [00-design-system/master-data.json](00-design-system/master-data.json).
+  - Setiap kanvas `.figcraft` wajib memiliki **Spec Card & Cross-Reference** (Route, Role, komponen `UI-*` yang dipakai, dan link file tujuan).
 
 ## 5. Verifikasi Wajib Setelah Edit
-Setiap kali menambah atau mengubah file di `04-html-preview/`, wajib jalankan:
+Setiap kali menambah atau mengubah file di `04-html-preview/` atau `.figcraft`, wajib jalankan:
 ```powershell
 powershell -ExecutionPolicy Bypass -File "00-design-system/audit-tokens.ps1"
+powershell -ExecutionPolicy Bypass -File "00-design-system/check-parity.ps1"
 ```
-Jangan menyatakan tugas selesai sebelum audit mengembalikan **0 pelanggaran**.
+Atau jalankan pipeline lengkap 1-klik sebelum `git push`:
+```powershell
+powershell -ExecutionPolicy Bypass -File "00-design-system/handoff-sync.ps1"
+```
+Jangan menyatakan tugas selesai sebelum audit token dan parity gate mengembalikan **0 pelanggaran**.

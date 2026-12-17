@@ -30,13 +30,14 @@ Workspace untuk pengerjaan **Logo Design** dan **UI/UX Landing Page** project **
 
 ## 📁 Struktur Folder
 
-- `DESIGN.md` & `AGENTS.md` — **Single Source of Truth** Design System & aturan otomatis workspace agar seluruh desain FigCraft dan HTML/CSS selalu konsisten
-- `00-design-system/` — Token terstruktur (`tokens.json`) dan script audit konsistensi (`audit-tokens.ps1`)
-- `00-brief/` — Informasi project, target audiens UMKM, & asumsi awal
-- `01-logo/` — Proses desain logo (brainstorming → eksekusi FigCraft → revisi → `assets/`)
-- `02-landing-page/` — Proses desain UI/UX landing page (planning → eksekusi FigCraft → revisi → `assets/`)
-- `03-core-pages/` — Proses desain UI/UX Core Pages & Forum Diskusi (planning → eksekusi FigCraft → revisi → `assets/`)
-- `04-html-preview/` — Preview interaktif HTML, CSS (berbasis token), & JS
+- `DESIGN.md` & `AGENTS.md` — **Single Source of Truth** Design System & aturan otomatis workspace (`Design-First & Parity Gate`)
+- `00-design-system/` — `tokens.json`, `master-data.json`, `screen-registry.json`, `sync-figcraft.py`, `audit-tokens.ps1`, `check-parity.ps1`, dan `handoff-sync.ps1`
+- `00-brief/` — Informasi project, gap analysis, & [github-workflow-guide.md](00-brief/github-workflow-guide.md) (panduan kolaborasi GitHub + Live Preview)
+- `01-figcraft-files/` — **[itb-cyber-clinic-master.figcraft](01-figcraft-files/itb-cyber-clinic-master.figcraft)** (1 file master berisi 33 Page bernomor rapi: `00 UI Kit`, `01 Public & Auth`, `02a Materi`, `02b Kelas & Kuis`, `02c Forum/Artikel/Notif`, `03`–`07` 5 Role, & `08 Prototype Test`)
+- `01-logo/` — Proses desain logo & aset logo final
+- `04-html-preview/` — Preview interaktif HTML, CSS (berbasis token), & JS (siap deploy Live Preview)
+- `05-handoff-exports/` — Board PNG auto-render & [INDEX.md](05-handoff-exports/INDEX.md) (Peta Master Developer Handoff)
+- `02-landing-page/` & `03-core-pages/` — Arsip eksplorasi & log revisi fase awal
 
 ---
 

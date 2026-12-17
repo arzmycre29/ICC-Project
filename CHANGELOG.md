@@ -1,6 +1,30 @@
-# Changelog — ITB Cyber Clinic (Live Figma & HTML Preview)
+# Changelog — ITB Cyber Clinic (Master FigCraft, Live Figma, & HTML Preview)
 
-Seluruh perubahan besar pada desain Live Figma (`xpwqs9FH2GgmG9ll0XMTS9`), Design System (`DESIGN.md` & `00-design-system/tokens.json`), dan `04-html-preview/` dicatat per versi di sini serta disinkronkan dengan section **Patch Notes & Version History (Live)** di halaman `Concept Planning` Figma.
+Seluruh perubahan besar pada desain Master FigCraft (`01-figcraft-files/itb-cyber-clinic-master.figcraft`), Live Figma (`xpwqs9FH2GgmG9ll0XMTS9`), Design System (`DESIGN.md` & `00-design-system/tokens.json`), dan `04-html-preview/` dicatat per versi di sini serta disinkronkan dengan section **Patch Notes & Version History (Live)**.
+
+---
+
+## [v1.5.0] — 2026-12-17
+### ✨ Added (Workflow FigCraft-First, Parity Gate, & Live MCP)
+- **Single Master FigCraft File (`01-figcraft-files/itb-cyber-clinic-master.figcraft`):**
+  - Migrasi **100% lossless** dari file Figma live (`ITB Cyber Clinic.fig`) via `figcraft-cli.exe convert` — mempertahankan utuh `18.444+` node, **`13` styles**, **`66` variables**, **`15` gambar tertanam**, seluruh vector icons, gradien, *rounded corners*, *shadows*, dan auto-layout.
+  - Dilengkapi 3 board Live Planning (`00a Live Progress Tracker`, `00b Knowledge Graph & Page Flow Tree`, `00c Patch Notes & Version History`), `00d Design System v1.0 & UI Kit`, serta **`17 — Prototype Test (Interaktif UMKM)`** (5 screen + 2 overlay ter-wire native).
+- **Aturan Keras `Design-First & Parity Gate`:**
+  - Penambahan `00-design-system/screen-registry.json`, `00-design-system/master-data.json`, `00-design-system/check-parity.ps1`, dan pipeline 1-klik `00-design-system/handoff-sync.ps1` (sync token → render board PNG → auto-generate `05-handoff-exports/INDEX.md` → Parity Gate → CSS Token Audit).
+  - Penambahan panduan kolaborasi GitHub ramah pemula tanpa *fork* ([00-brief/github-workflow-guide.md](00-brief/github-workflow-guide.md)).
+- **Live FigCraft MCP Integration:** Server MCP `figcraft` diaktifkan di `mcp_config.json` dan terhubung langsung ke jendela FigCraft aktif untuk edit live tanpa tutup-buka file.
+
+### 🎨 Improved (Ergonomi Kanvas & Keterbacaan)
+- **Storyboard Horizontal Berjarak Lega (`gap 240px`) + Padding `48px` Keliling:**
+  - Menghilangkan "menara vertikal" raksasa (`03` Materi, `04` Kelas `9.155px`, `09`–`12` Role, dan `13` Super Admin `24.011px`) menjadi kartu horizontal kiri → kanan dengan padding `48px`, border `#CBD5E1`, dan sudut `24px`.
+- **Pemecahan Halaman Padat:**
+  - `13 — Super Admin` dipecah menjadi **`13a — Super Admin (Operasional)`** & **`13b — Super Admin (Master Data)`**.
+  - `03 — Pusat Materi` & `06 — Artikel & Berita` dipisah jelas antara **Daftar/Katalog (`03a`, `06a`)** dan **Detail/Viewer (`03b`, `06b`)**.
+- **Sidebar 28 Page Terkelompok + Single Clean Header + Kanvas Gray 50%:**
+  - Penambahan **4 Page Divider** (`📌 PLANNING & DESIGN SYSTEM`, `🌐 PUBLIC & SHARED MODULES`, `👤 ROLE WORKSPACES`, `🧩 OVERLAYS & PROTOTYPE`).
+  - Penghapusan seluruh *double header* / wrapper `[section]` ganda dan penyeragaman background kanvas seluruh Page ke **Gray 50% (`#808080`)**.
+  - Penamaan layer/section ramah manusia (mengganti kode lama seperti `SubSec_03_admin` → `02 — Manajemen Akun`, `SubSec_07e_admin` → `06e — Master Data: Carousel Hero`).
+- **Schema Fix `sync-figcraft.py`:** Normalisasi otomatis `auto_resize: "both"` → `"widthAndHeight"` agar file `.figcraft` versi lama kembali terbuka mulus.
 
 ---
 

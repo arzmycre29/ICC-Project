@@ -105,13 +105,21 @@ def sync_figcraft(src: Path, dst: Path):
         "sizes_snapped": 0,
         "styles_fixed": 0,
         "colors_snapped": 0,
+        "schema_fixed": 0,
         "text_nodes": 0,
     }
     with zipfile.ZipFile(src, "r") as zin:
         doc = json.loads(zin.read("document.json").decode("utf-8"))
-        doc["name"] = f"{doc.get('name', src.stem)} (v2 Design System)"
+        if src != dst and "(v2 Design System)" not in doc.get("name", ""):
+            doc["name"] = f"{doc.get('name', src.stem)} (v2 Design System)"
 
         for node in doc.get("nodes", {}).values():
+            if node.get("auto_resize") == "both":
+                node["auto_resize"] = "widthAndHeight"
+                stats["schema_fixed"] += 1
+            if node.get("text_auto_resize") == "both":
+                node["text_auto_resize"] = "widthAndHeight"
+                stats["schema_fixed"] += 1
             if node.get("type") == "text":
                 stats["text_nodes"] += 1
                 sync_style_obj(node.get("style"), stats)
@@ -120,22 +128,36 @@ def sync_figcraft(src: Path, dst: Path):
             sync_paint_list(node.get("fills"), stats)
             sync_paint_list(node.get("strokes"), stats)
 
-        with zipfile.ZipFile(dst, "w", compression=zipfile.ZIP_DEFLATED) as zout:
+        tmp_dst = dst.with_suffix(".figcraft.tmp") if src == dst else dst
+        with zipfile.ZipFile(tmp_dst, "w", compression=zipfile.ZIP_DEFLATED) as zout:
             for item in zin.infolist():
                 if item.filename == "document.json":
                     zout.writestr(item, json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
                 else:
                     zout.writestr(item, zin.read(item.filename))
+    if src == dst:
+        tmp_dst.replace(dst)
 
     print(f"Synced: {src.name} -> {dst.name}")
     print(f"  Text nodes checked : {stats['text_nodes']}")
     print(f"  Font sizes snapped : {stats['sizes_snapped']}")
     print(f"  Font styles fixed  : {stats['styles_fixed']}")
+    print(f"  Schema fixes       : {stats['schema_fixed']}")
     print(f"  UI colors snapped  : {stats['colors_snapped']}")
 
 
 if __name__ == "__main__":
-    pairs = [
+    if len(sys.argv) > 1:
+        for arg in sys.argv[1:]:
+            p = Path(arg).resolve()
+            if not p.exists():
+                print(f"ERROR: File not found: {p}", file=sys.stderr)
+                sys.exit(1)
+            sync_figcraft(p, p)
+        sys.exit(0)
+
+    modular_targets = sorted((ROOT / "01-figcraft-files").glob("*.figcraft"))
+    legacy_pairs = [
         (
             ROOT / "02-landing-page/assets/itb-cyber-clinic-landing.figcraft",
             ROOT / "02-landing-page/assets/itb-cyber-clinic-landing-v2-design-system.figcraft",
@@ -145,8 +167,9 @@ if __name__ == "__main__":
             ROOT / "03-core-pages/assets/itb-cyber-clinic-core-pages-v2-design-system.figcraft",
         ),
     ]
-    for src, dst in pairs:
-        if not src.exists():
-            print(f"ERROR: Source not found: {src}", file=sys.stderr)
-            sys.exit(1)
-        sync_figcraft(src, dst)
+    for src, dst in legacy_pairs:
+        if src.exists():
+            sync_figcraft(src, dst)
+    for target in modular_targets:
+        if target.exists():
+            sync_figcraft(target, target)

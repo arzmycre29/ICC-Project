@@ -390,6 +390,75 @@
     </div>
   </div>
 
+  <!-- Modal Import Batch Akun (Excel / CSV / JSON — 3 Step) -->
+  <div class="modal-backdrop" id="modal-import-batch" role="dialog" aria-modal="true" aria-labelledby="modal-batch-title">
+    <div class="modal-box" style="max-width:640px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="pill-badge pill-badge--blue" id="batch-step-badge" style="margin-bottom:6px;">STEP 1 / 3 — UPLOAD &amp; TEMPLATE</span>
+          <h2 id="modal-batch-title" style="font-size:var(--text-lg);">Import Batch Akun Pengguna</h2>
+          <p class="text-secondary" id="batch-modal-sub" style="font-size:var(--text-sm);margin-top:2px;">Unggah file .CSV, .JSON, atau .XLSX untuk mendaftarkan banyak akun sekaligus.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modal-import-batch" aria-label="Tutup">✕</button>
+      </div>
+
+      <!-- Step 1: Upload & Download Template -->
+      <div id="batch-step-1" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card" style="padding:14px 16px;background:var(--color-blue-tint);border-color:var(--color-blue-border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:var(--text-sm);color:var(--color-navy);font-weight:var(--weight-semibold);">Unduh Template Resmi:</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn--outline btn--sm" id="btn-dl-tpl-csv">⬇ Template .CSV</button>
+            <button type="button" class="btn btn--outline btn--sm" id="btn-dl-tpl-json">⬇ Template .JSON</button>
+            <button type="button" class="btn btn--soft btn--sm" id="btn-load-sample-batch">Muat Contoh (5 Baris)</button>
+          </div>
+        </div>
+
+        <label class="batch-dropzone" id="batch-dropzone" for="batch-file-input">
+          <strong style="color:var(--color-navy);font-size:var(--text-base);">⬆ Seret file .CSV / .JSON / .XLSX ke sini atau Klik Pilih File</strong>
+          <span class="text-muted" style="font-size:var(--text-xs);">Kolom wajib: nama_lengkap, nomor_hp, role, nama_usaha_unit (Maks. 500 baris)</span>
+          <input type="file" id="batch-file-input" accept=".csv,.json,.xlsx,.xls" class="is-hidden">
+        </label>
+
+        <div class="form-group">
+          <label class="form-label" for="batch-enroll-class">Auto-Enroll Peserta UMKM ke Kelas (Opsional)</label>
+          <select id="batch-enroll-class" class="form-input">
+            <option value="">— Hanya buat akun (tanpa auto-enroll kelas) —</option>
+          </select>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--outline btn--sm" data-close-modal="modal-import-batch">Batal</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Dry-Run Validation Preview -->
+      <div id="batch-step-2" class="is-hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="batch-summary-pills"></div>
+        <div class="batch-preview-list" id="batch-preview-list"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn--outline btn--sm" id="btn-batch-back">← Ganti File</button>
+          <button type="button" class="btn btn--ocean btn--sm" id="btn-batch-confirm">Impor Akun Valid →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Result & WhatsApp Distribution -->
+      <div id="batch-step-3" class="is-hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card" style="padding:14px 16px;background:var(--color-teal-soft);border-color:var(--color-teal-border);">
+          <strong id="batch-done-title" style="color:var(--color-teal-text);font-size:var(--text-md);">✓ Akun Berhasil Didaftarkan</strong>
+          <div id="batch-done-meta" class="text-secondary" style="font-size:var(--text-xs);margin-top:4px;">Status: Menunggu Aktivasi • Siap kirim undangan WhatsApp.</div>
+        </div>
+
+        <button type="button" class="btn btn--navy btn--full" id="btn-batch-dl-rekap">⬇ Unduh Rekap CSV Tautan Aktivasi WhatsApp</button>
+        <div class="batch-preview-list" id="batch-result-wa-list"></div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--outline btn--sm" id="btn-batch-another">+ Import File Lain</button>
+          <button type="button" class="btn btn--ocean btn--sm" data-close-modal="modal-import-batch">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Detail Log Aktivitas Peserta (Mentor & Cyber Guardian) -->
   <div class="modal-backdrop" id="modal-student-log" role="dialog" aria-modal="true" aria-labelledby="modal-slog-title">
     <div class="modal-box">
