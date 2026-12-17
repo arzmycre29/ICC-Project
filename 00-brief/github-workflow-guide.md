@@ -25,9 +25,9 @@ Panduan ini dibuat khusus agar **UI/UX Designer** dan **Fullstack Developer** bi
 2. **Buat 1 Private Repository** di GitHub bernama misal `itb-cyber-clinic-design`.
 3. **Undang Fullstack Dev:** Buka tab **Settings → Collaborators → Add people** → masukkan username/email GitHub Fullstack Dev.
 4. **Hubungkan Folder Laptop ke GitHub** (lewat GitHub Desktop: *File → Add Local Repository* → pilih `d:\Project App\ITB Cyber Clinic` → klik *Publish repository*).
-5. **Aktifkan Live Preview (`04-html-preview/`):**
-   - **Opsi Termudah (Netlify Drop / GitHub Connect):** Login Netlify → *Add new site → Import from GitHub* → pilih repo `itb-cyber-clinic-design` → isi **Publish directory:** `04-html-preview` → *Deploy*.
-   - Setelah ini, setiap kali kamu **Push**, link Live Preview otomatis ter-update dalam ~30 detik!
+5. **Live Preview (`04-html-preview/`):**
+   - Sudah aktif via **GitHub Pages** di: `https://arzmycre29.github.io/ICC-Project/` (dikelola otomatis oleh `.github/workflows/deploy-pages.yml`).
+   - Setiap kali ada perubahan pada `04-html-preview/` yang di-**Push** ke `main`, GitHub Pages otomatis ter-update dalam ~1 menit.
 
 ---
 
@@ -57,9 +57,10 @@ Buka **GitHub Desktop** → klik tombol **Fetch origin / Pull origin** agar file
 
 ---
 
-## 4. Cara Fullstack Dev Memberi Feedback / Laporan Revisi
+## 4. Cara Penanggung Jawab / Fullstack Dev Memberi Feedback & Revisi
 
-Fullstack Dev **tidak perlu** menginstall FigCraft atau mendownload file besar untuk mereview:
-1. Buka **URL Live Preview** (Netlify/GitHub Pages) untuk klik-klik langsung semua halaman & 6 Role.
-2. Buka **`05-handoff-exports/INDEX.md`** di web GitHub untuk melihat peta lengkap file FigCraft, gambar board PNG, route URL, dan daftar komponen `UI-*`.
-3. Jika ada revisi atau pertanyaan teknis, buat **GitHub Issue** (tab **Issues → New Issue**) dengan judul misal: `[Mentor] Tambah tombol export CSV di Progres Peserta` — sehingga semua revisi tercatat rapi, tidak tenggelam di chat WhatsApp/Slack.
+Reviewer dan Fullstack Dev **tidak perlu** menginstall FigCraft atau mendownload file besar untuk mereview:
+1. Buka **Live Preview GitHub Pages** (`https://arzmycre29.github.io/ICC-Project/`) untuk klik-klik langsung semua halaman & 6 Role.
+2. Untuk meminta penyesuaian di halaman yang sedang dibuka, buka panel **Preview Mode** di pojok kanan bawah lalu klik **`+ Ajukan Revisi Halaman Ini`** — form **GitHub Issue** (`Revisi / Masukan UI & Konten`) akan terbuka dengan URL halaman, Role aktif, dan ukuran layar yang otomatis terisi.
+3. Buka **`05-handoff-exports/INDEX.md`** di web GitHub untuk melihat peta lengkap file FigCraft, gambar board PNG, route URL, dan daftar komponen `UI-*`.
+4. **Catatan Edit FigCraft:** Jangan mengedit file `.figcraft` yang sama oleh 2 orang secara paralel lalu di-merge, karena berisiko *merge conflict* pada struktur JSON node. Kerjakan revisi FigCraft secara bergantian oleh PIC (`Pull` → edit → `handoff-sync.ps1` → `Commit & Push`), sedangkan perubahan kode `04-html-preview/` aman memakai branch + Pull Request.

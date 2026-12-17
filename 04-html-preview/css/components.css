@@ -1071,6 +1071,55 @@ textarea.form-input {
   color: var(--color-ocean);
 }
 
+.preview-dock__feedback {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview-feedback-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-blue-border);
+  background: var(--color-blue-soft);
+  color: var(--color-ocean);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  transition: all var(--transition);
+}
+
+.preview-feedback-btn:hover {
+  background: var(--color-ocean);
+  border-color: var(--color-ocean);
+  color: var(--color-white);
+}
+
+.preview-issues-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  transition: all var(--transition);
+}
+
+.preview-issues-link:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-navy);
+}
+
 /* ---- WhatsApp Provisioning Helpers ---- */
 .wa-info-banner {
   display: flex;

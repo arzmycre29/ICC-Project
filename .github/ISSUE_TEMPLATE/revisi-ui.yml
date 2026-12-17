@@ -1,0 +1,52 @@
+name: "Revisi / Masukan UI & Konten"
+description: "Laporkan penyesuaian tampilan, teks, atau alur interaksi dari Live Preview / FigCraft"
+title: "[Revisi UI] "
+labels: ["ui-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gunakan form ini untuk mencatat penyesuaian di **Live Preview** atau **FigCraft** agar tercatat rapi dan tidak tenggelam di chat.
+  - type: input
+    id: halaman
+    attributes:
+      label: "Halaman / URL"
+      description: "Otomatis terisi jika dibuka lewat tombol 'Ajukan Revisi' di Live Preview."
+      placeholder: "Contoh: Profil (5 Role) — https://arzmycre29.github.io/ICC-Project/profil.html"
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: "Role Aktif"
+      placeholder: "Contoh: Guest / UMKM / Mentor / Cyber Guardian / Content Creator / Super Admin"
+    validations:
+      required: true
+  - type: input
+    id: viewport
+    attributes:
+      label: "Ukuran Layar (Viewport)"
+      placeholder: "Contoh: Desktop (1440px) / Tablet (768px) / Mobile (390px)"
+  - type: dropdown
+    id: prioritas
+    attributes:
+      label: "Jenis Penyesuaian"
+      options:
+        - "Teks / Copywriting"
+        - "Layout / Spacing / Responsif"
+        - "Warna / Tipografi / Komponen"
+        - "Alur Interaksi / Navigasi"
+        - "Bug / Tampilan Rusak"
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: "Detail Penyesuaian yang Diinginkan"
+      description: "Jelaskan bagian mana yang perlu diubah, kondisi saat ini, dan hasil yang diharapkan. Kamu bisa langsung paste (Ctrl+V) screenshot di kotak ini."
+      placeholder: |
+        - Bagian yang dimaksud:
+        - Kondisi sekarang:
+        - Perubahan yang diinginkan:
+    validations:
+      required: true

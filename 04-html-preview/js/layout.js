@@ -356,6 +356,21 @@
       <a href="${p.href}" class="preview-page-link ${p.id === activePage ? 'is-active' : ''}">${p.label}</a>
     `).join('');
 
+    const buildFeedbackUrl = () => {
+      const pageMeta = PREVIEW_PAGES.find(p => p.id === activePage);
+      const pageLabel = pageMeta ? pageMeta.label : activePage;
+      const w = window.innerWidth;
+      const vpLabel = w >= 1024 ? 'Desktop' : (w >= 640 ? 'Tablet' : 'Mobile');
+      const params = new URLSearchParams({
+        template: 'revisi-ui.yml',
+        title: `[Revisi UI] ${pageLabel} (${activeRole.shortLabel}) — `,
+        halaman: `${pageLabel} — ${window.location.href}`,
+        role: activeRole.label,
+        viewport: `${vpLabel} (${w}x${window.innerHeight}px)`
+      });
+      return `https://github.com/arzmycre29/ICC-Project/issues/new?${params.toString()}`;
+    };
+
     mount.innerHTML = `
       <div class="preview-dock__panel">
         <div class="preview-dock__header">
@@ -378,9 +393,24 @@
               ${pageLinks}
             </div>
           </div>
+          <div class="preview-dock__feedback">
+            <a href="${buildFeedbackUrl()}" target="_blank" rel="noopener noreferrer" class="preview-feedback-btn" id="icc-feedback-link" title="Catat penyesuaian untuk halaman dan role aktif di GitHub Issues">
+              + Ajukan Revisi Halaman Ini
+            </a>
+            <a href="https://github.com/arzmycre29/ICC-Project/issues" target="_blank" rel="noopener noreferrer" class="preview-issues-link" title="Lihat seluruh daftar revisi">
+              Issues
+            </a>
+          </div>
         </div>
       </div>
     `;
+
+    const feedbackLink = document.getElementById('icc-feedback-link');
+    if (feedbackLink) {
+      feedbackLink.addEventListener('click', () => {
+        feedbackLink.href = buildFeedbackUrl();
+      });
+    }
 
     document.getElementById('icc-dock-minimize').addEventListener('click', () => {
       window.ICC_STATE.setDockMinimized(true);
